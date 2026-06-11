@@ -111,7 +111,7 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
 .more-btn:hover { color: var(--ink); }
 
 /* animation picker menu (More + search + static list) */
-.anim-menu { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.anim-menu { position: absolute; z-index: 100; top: 100%; left: 0; right: 0; min-width: 280px; margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 .anim-search { width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 12px 14px; outline: none; }
 .anim-search::placeholder { color: var(--muted); }
 .anim-list { max-height: 248px; overflow-y: auto; display: grid; }

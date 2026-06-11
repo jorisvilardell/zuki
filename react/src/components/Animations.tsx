@@ -26,7 +26,7 @@ const MAIN_ANIM_ITERATIONS = [
   'zuki-stomp-body'
 ];
 
-function AnimationCard({ anim }) {
+function AnimationCard({ anim }: any) {
   const [isPlaying, setIsPlaying] = useState(false);
   const isHoveredRef = useRef(false);
 
@@ -77,7 +77,7 @@ function AnimationCard({ anim }) {
   );
 }
 
-export default function Animations() {
+export default function Animations(props: any) {
   return (
     <section id="anims">
       <div className="wrap">

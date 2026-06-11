@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { Zuki } from '../lib';
 import { ACCESSORIES, THEMES, ANIMATIONS } from './constants';
 
@@ -14,13 +14,25 @@ function pickSuggestions(activeKey) {
   return [activeKey, ...rest.slice(0, NUM_SUGGESTIONS - 1).map(a => a.key)];
 }
 
-export default function Playground({ playState, updatePlayState }) {
+export default function Playground(props: any) {
+  const { playState, updatePlayState } = props;
   const activeKey = ANIMATIONS.find(a => a.anim === playState.anim)?.key || ANIMATIONS[0].key;
 
   const [suggested, setSuggested] = useState(() => pickSuggestions(activeKey));
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [nonce, setNonce] = useState(0); // bump to replay (remounts the SVG)
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (menuOpen && menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [menuOpen]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -117,7 +129,7 @@ export default function Playground({ playState, updatePlayState }) {
                 ))}
               </div>
             </div>
-            <div className="ctl">
+            <div className="ctl" style={{ position: 'relative' }} ref={menuRef}>
               <label>Animation</label>
               <div className="chips">
                 {suggested.map(key => {

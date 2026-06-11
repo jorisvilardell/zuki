@@ -71,83 +71,112 @@ const LegsGroup = ({ C }) => {
   );
 };
 
-const AccHelmet = ({ C }) => (
+const AccHelmet = ({ C }) => {
+  return (
   <>
-    {/* Main Rounded Dome (Scaled up slightly to match other accessories) */}
-    <path d="M55 83 A 75 68 0 0 1 205 83 Z" fill={C.helmet}/>
-
-    {/* Center Ridge */}
-    <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill={C.helmet}/>
-    <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill="rgba(255,255,255,0.15)"/>
-    <path d="M113 83 L113 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
-    <path d="M147 83 L147 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
-
-    {/* Side Ridges */}
-    <path d="M80 83 Q80 50 92 38" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-    <path d="M180 83 Q180 50 168 38" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-
-    {/* Brim (Dark thickness layer) */}
-    <path d="M42 93 Q130 83 218 93 A 7 7 0 0 0 218 79 Q130 69 42 79 A 7 7 0 0 0 42 93 Z" fill={C.helmet}/>
-    <path d="M42 93 Q130 83 218 93 A 7 7 0 0 0 218 79 Q130 69 42 79 A 7 7 0 0 0 42 93 Z" fill="rgba(0,0,0,0.15)"/>
-    
-    {/* Brim (Light top layer) */}
-    <path d="M42 89 Q130 79 218 89 A 7 7 0 0 0 218 75 Q130 65 42 75 A 7 7 0 0 0 42 89 Z" fill={C.helmet}/>
+    <g className="zuk-acc-front">
+      <path d="M55 83 A 75 68 0 0 1 205 83 Z" fill={C.helmet}/>
+      <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill={C.helmet}/>
+      <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill="rgba(255,255,255,0.15)"/>
+      <path d="M113 83 L113 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
+      <path d="M147 83 L147 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
+      <path d="M80 83 Q80 50 92 38" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+      <path d="M180 83 Q180 50 168 38" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+      <path d="M42 93 Q130 83 218 93 A 7 7 0 0 0 218 79 Q130 69 42 79 A 7 7 0 0 0 42 93 Z" fill={C.helmet}/>
+      <path d="M42 93 Q130 83 218 93 A 7 7 0 0 0 218 79 Q130 69 42 79 A 7 7 0 0 0 42 93 Z" fill="rgba(0,0,0,0.15)"/>
+      <path d="M42 89 Q130 79 218 89 A 7 7 0 0 0 218 75 Q130 65 42 75 A 7 7 0 0 0 42 89 Z" fill={C.helmet}/>
+    </g>
+    <g className="zuk-acc-back">
+      <path d="M55 83 A 75 68 0 0 1 205 83 Z" fill={C.helmet}/>
+      <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill={C.helmet}/>
+      <path d="M113 83 L113 16 Q130 8 147 16 L147 83 Z" fill="rgba(255,255,255,0.15)"/>
+      <path d="M113 83 L113 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
+      <path d="M147 83 L147 16" stroke="rgba(0,0,0,0.1)" strokeWidth="2.5" fill="none"/>
+      <path d="M42 89 Q130 79 218 89 L 218 93 Q130 83 42 93 Z" fill="rgba(0,0,0,0.15)"/>
+      <path d="M42 85 Q130 75 218 85 L 218 89 Q130 79 42 89 Z" fill={C.helmet}/>
+    </g>
   </>
-);
+)};
 
-const AccCap = ({ C }) => (
+const AccCap = ({ C }) => {
+  return (
   <>
-    {/* Visor */}
-    <path d="M58 84 Q5 88 10 105 Q60 110 132 96 Z" fill={C.helmet}/>
-    {/* Visor Shadow */}
-    <path d="M10 105 Q15 111 65 112 Q125 102 132 96 Q60 110 10 105 Z" fill="rgba(0,0,0,0.1)"/>
-
-    {/* Dome */}
-    <path d="M58 84 A74 58 0 0 1 206 84 A 74 12 0 0 1 58 84 Z" fill={C.helmet}/>
-
-    {/* Seams (6 panels) - Flat */}
-    <path d="M132 26 Q132 55 132 96" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
-    <path d="M132 26 Q90 45 70 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
-    <path d="M132 26 Q174 45 194 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
-
-    {/* Ventilation eyelets */}
-    <circle cx="102" cy="50" r="2.5" fill="rgba(0,0,0,0.15)"/>
-    <circle cx="162" cy="50" r="2.5" fill="rgba(0,0,0,0.15)"/>
-
-    {/* Base rim */}
-    <path d="M58 84 A 74 12 0 0 0 206 84" stroke="rgba(0,0,0,0.15)" strokeWidth="3" fill="none"/>
-
-    {/* Top Button */}
-    <ellipse cx="132" cy="26" rx="8" ry="4" fill={C.helmet}/>
-    <path d="M124 26 A 8 4 0 0 0 140 26" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" fill="none"/>
+    <g className="zuk-acc-front">
+      <path d="M58 84 Q5 88 10 105 Q60 110 132 96 Z" fill={C.helmet}/>
+      <path d="M10 105 Q15 111 65 112 Q125 102 132 96 Q60 110 10 105 Z" fill="rgba(0,0,0,0.1)"/>
+      <path d="M58 84 A74 58 0 0 1 206 84 A 74 12 0 0 1 58 84 Z" fill={C.helmet}/>
+      <path d="M132 26 Q132 55 132 96" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <path d="M132 26 Q90 45 70 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <path d="M132 26 Q174 45 194 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <circle cx="102" cy="50" r="2.5" fill="rgba(0,0,0,0.15)"/>
+      <circle cx="162" cy="50" r="2.5" fill="rgba(0,0,0,0.15)"/>
+      <path d="M58 84 A 74 12 0 0 0 206 84" stroke="rgba(0,0,0,0.15)" strokeWidth="3" fill="none"/>
+      <ellipse cx="132" cy="26" rx="8" ry="4" fill={C.helmet}/>
+      <path d="M124 26 A 8 4 0 0 0 140 26" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" fill="none"/>
+    </g>
+    <g className="zuk-acc-back">
+      <path d="M58 84 A74 58 0 0 1 206 84 A 74 12 0 0 1 58 84 Z" fill={C.helmet}/>
+      <path d="M100 84 A 32 20 0 0 1 164 84 Z" fill={C.body}/>
+      <path d="M100 84 A 32 20 0 0 1 164 84 Z" fill="rgba(0,0,0,0.2)"/>
+      <path d="M110 82 L 154 82" stroke={C.ink} strokeWidth="4" fill="none"/>
+      <path d="M132 26 Q132 55 132 64" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <path d="M132 26 Q90 45 70 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <path d="M132 26 Q174 45 194 88" stroke="rgba(0,0,0,0.15)" strokeWidth="2" fill="none"/>
+      <ellipse cx="132" cy="26" rx="8" ry="4" fill={C.helmet}/>
+    </g>
   </>
-);
+)};
 
-const AccBeanie = ({ C }) => (
+const AccBeanie = ({ C }) => {
+  return (
   <>
-    <path d="M54 82 A76 60 0 0 1 206 82 Z" fill={C.helmet}/>
-    <rect x="50" y="76" width="160" height="18" rx="9" fill={C.ink}/>
-    <circle cx="130" cy="20" r="11" fill={C.ink}/>
+    <g className="zuk-acc-front">
+      <path d="M54 82 A76 60 0 0 1 206 82 Z" fill={C.helmet}/>
+      <rect x="50" y="76" width="160" height="18" rx="9" fill={C.ink}/>
+      <circle cx="130" cy="20" r="11" fill={C.ink}/>
+    </g>
+    <g className="zuk-acc-back">
+      <path d="M54 82 A76 60 0 0 1 206 82 Z" fill={C.helmet}/>
+      <rect x="50" y="76" width="160" height="18" rx="9" fill={C.ink}/>
+      <circle cx="130" cy="22" r="11" fill={C.ink}/>
+    </g>
   </>
-);
+)};
 
-const AccHeadset = ({ C }) => (
+const AccHeadset = ({ C }) => {
+  return (
   <>
-    <path d="M58 86 A78 70 0 0 1 202 86" stroke={C.ink} strokeWidth="14" fill="none" strokeLinecap="round"/>
-    <rect x="42" y="78" width="28" height="40" rx="12" fill={C.ink}/>
-    <rect x="190" y="78" width="28" height="40" rx="12" fill={C.ink}/>
-    <path d="M204 116 Q214 150 176 162" stroke={C.ink} strokeWidth="9" fill="none" strokeLinecap="round"/>
-    <circle cx="174" cy="164" r="9" fill={C.helmet}/>
+    <g className="zuk-acc-front">
+      <path d="M58 86 A78 70 0 0 1 202 86" stroke={C.ink} strokeWidth="14" fill="none" strokeLinecap="round"/>
+      <rect x="42" y="78" width="28" height="40" rx="12" fill={C.ink}/>
+      <rect x="190" y="78" width="28" height="40" rx="12" fill={C.ink}/>
+      <path d="M204 116 Q214 150 176 162" stroke={C.ink} strokeWidth="9" fill="none" strokeLinecap="round"/>
+      <circle cx="174" cy="164" r="9" fill={C.helmet}/>
+    </g>
+    <g className="zuk-acc-back">
+      <path d="M58 86 A78 70 0 0 1 202 86" stroke={C.ink} strokeWidth="14" fill="none" strokeLinecap="round"/>
+      <rect x="42" y="78" width="28" height="40" rx="12" fill={C.ink}/>
+      <rect x="190" y="78" width="28" height="40" rx="12" fill={C.ink}/>
+    </g>
   </>
-);
+)};
 
-const AccParty = ({ C }) => (
+const AccParty = ({ C }) => {
+  return (
   <>
-    <path d="M130 6 L172 90 L88 90 Z" fill={C.helmet}/>
-    <path d="M130 6 L150 46 L110 46 Z" fill={C.ink} opacity="0.18"/>
-    <circle cx="130" cy="8" r="10" fill={C.ink}/>
+    <g className="zuk-acc-front">
+      <path d="M130 6 L172 90 L88 90 Z" fill={C.helmet}/>
+      <path d="M130 6 L150 46 L110 46 Z" fill={C.ink} opacity="0.18"/>
+      <circle cx="130" cy="8" r="10" fill={C.ink}/>
+    </g>
+    <g className="zuk-acc-back">
+      <path d="M130 6 L172 90 L88 90 Z" fill={C.helmet}/>
+      <path d="M130 6 L150 46 L110 46 Z" fill={C.ink} opacity="0.18"/>
+      <circle cx="130" cy="8" r="10" fill={C.ink}/>
+      <path d="M88 90 Q 130 110 172 90" stroke="rgba(0,0,0,0.2)" strokeWidth="2" fill="none"/>
+    </g>
   </>
-);
+)};
 
 const ACCESSORIES = { none: () => null, helmet: AccHelmet, cap: AccCap, beanie: AccBeanie, headset: AccHeadset, party: AccParty };
 
@@ -250,6 +279,12 @@ const MouthO = ({ C }) => (
   </g>
 );
 
+const MouthWhistle = ({ C }) => (
+  <g className="zuk-mouth zuk-mouth-whistle">
+    <circle cx="130" cy="172" r="4.5" fill={C.ink}/>
+  </g>
+);
+
 const MouthLaugh = ({ C }) => (
   <g className="zuk-mouth zuk-mouth-laugh">
     <path d="M106 166 Q130 172 154 166 Q150 200 130 200 Q110 200 106 166 Z" fill={C.ink}/>
@@ -303,7 +338,21 @@ const PropGears = ({ C }) => (
   </g>
 );
 
-const PropDocument = ({ C }) => (
+const PropMusicNotes = ({ C }: any) => (
+  <g className="zuk-props zuk-props-music">
+    <g className="zuk-music-note zuk-music-note-1">
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+    </g>
+    <g className="zuk-music-note zuk-music-note-2">
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+    </g>
+    <g className="zuk-music-note zuk-music-note-3">
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+    </g>
+  </g>
+);
+
+const PropDocument = ({ C, transform }: any) => (
   <g className="zuk-props zuk-props-doc">
     <g transform="translate(20, -10) rotate(-90)">
       <rect x="-20" y="-70" width="128" height="160" rx="8" fill="rgba(0,0,0,0.10)" transform="translate(6 8)"/>
@@ -322,7 +371,7 @@ const PropEyebrow = ({ C }) => (
   <path className="zuk-eyebrow" d="M146 98 Q160 90 174 98" stroke={C.ink} strokeWidth="7" fill="none" strokeLinecap="round"/>
 );
 
-const PropQuestion = () => (
+const PropQuestion = ({ C }: any) => (
   <g className="zuk-props zuk-props-q">
     <text x="206" y="64" fontFamily="system-ui, sans-serif" fontSize="58" fontWeight="800" fill="currentColor">?</text>
   </g>
@@ -381,18 +430,20 @@ export const Zuki = ({
   title,
   stopText = 'STOP',
   hideLimbs = false,
-  extra
-}) => {
+  extra,
+  style
+}: any) => {
   const isMono = !!mono;
   const baseC = isMono ? { shell: mono, body: mono, belly: mono, helmet: mono, ink: monoBg, light: monoBg } : (THEMES[theme] || THEMES.orange);
   const C = { ...baseC };
   if (accessoryColor) C.helmet = accessoryColor;
 
-  let L = { ...REST_L };
-  let R = { ...REST_R };
+  let L: any = { ...REST_L };
+  let R: any = { ...REST_R };
   let Eyes = <EyesOpen C={C} />;
   let Mouth = <MouthSmile C={C} />;
   let FaceProps = null;
+  let HeadProps = null;
   let FloatingProps = null;
 
   switch (pose) {
@@ -405,7 +456,7 @@ export const Zuki = ({
     case 'process':
       Eyes = <EyesConcentrated C={C} />;
       Mouth = <MouthSmile C={C} d={MOUTHS.small} />;
-      FaceProps = <PropGears C={C} />;
+      HeadProps = <PropGears C={C} />;
       break;
     case 'quote':
       L = { ...REST_L };
@@ -458,6 +509,9 @@ export const Zuki = ({
   } else if (cls.includes('anim-laugh')) {
     Eyes = <EyesClosedHappy C={C} />;
     Mouth = <MouthLaugh C={C} />;
+  } else if (cls.includes('anim-dance')) {
+    Mouth = <MouthWhistle C={C} />;
+    FloatingProps = <PropMusicNotes C={C} />;
   }
 
   return (
@@ -499,9 +553,10 @@ export const Zuki = ({
               {FaceProps}
             </g>
           </g>
-          {/* Accessories that rotate with the face but are not clipped by the body */}
-          <g className="zuk-face-group">
+          {/* Accessories and head props that rotate with the face but are not clipped by the body */}
+          <g className="zuk-accessory-group">
             <AccessoryGroup name={accessory} C={C} />
+            {HeadProps}
           </g>
         </g>
         
