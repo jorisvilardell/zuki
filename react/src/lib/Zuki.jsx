@@ -23,7 +23,7 @@ function pincerPaths() {
   };
 }
 
-const ClawGroup = ({ side, p, C }) => {
+const ClawGroup = ({ side, p, C, className }) => {
   const s = p.s == null ? 1 : p.s;
   const flip = !!p.flip;
   const sx = flip ? -s : s;
@@ -33,7 +33,7 @@ const ClawGroup = ({ side, p, C }) => {
   const pp = pincerPaths();
 
   return (
-    <g className={`zuk-claw zuk-claw-${side}`}>
+    <g className={`zuk-claw zuk-claw-${side} ${className || ''}`}>
       <line className="zuk-arm" x1={n(p.ax)} y1={n(p.ay)} x2={n(ex)} y2={n(ey)}
             stroke={C.shell} strokeWidth="24" strokeLinecap="round"/>
       <g className="zuk-claw-pos" transform={`translate(${n(p.cx)} ${n(p.cy)}) rotate(${n(p.rot)}) scale(${n(sx)} ${s})`}>
@@ -50,8 +50,9 @@ const ClawGroup = ({ side, p, C }) => {
               </g>
             </g>
           )}
-          <path className="zuk-jaw" d={pp.jaw} fill={C.shell} style={{ transformBox: 'fill-box', transformOrigin: '9% 0%' }}/>
           <path className="zuk-jaw-fixed" d={pp.base} fill={C.shell}/>
+          {p.holdDoc && <PropDocument C={C} />}
+          <path className="zuk-jaw" d={pp.jaw} fill={C.shell} style={{ transformBox: 'fill-box', transformOrigin: '9% 0%' }}/>
         </g>
       </g>
     </g>
@@ -198,6 +199,22 @@ const EyesSparkle = ({ C, look = { dx: 0, dy: 2 } }) => {
   return <g className="zuk-eyes">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
 };
 
+const EyesCurious = ({ C, look = { dx: 0, dy: 4 } }) => {
+  const renderEye = (ex) => {
+    const px = ex + look.dx, py = EYE.cy + look.dy;
+    return (
+      <Fragment key={ex}>
+        <circle cx={ex} cy={EYE.cy} r={EYE.r} fill={C.light}/>
+        <circle className="zuk-pupil" cx={n(px)} cy={n(py)} r={PUP.r} fill={C.ink}/>
+        <circle className="zuk-eye-glint" cx={n(px + 4)} cy={n(py - 5)} r="5" fill={C.light}/>
+        <circle className="zuk-sparkle-star" cx={n(px - 7)} cy={n(py + 7)} r="3.5" fill={C.light}/>
+        <circle className="zuk-sparkle-star zuk-sparkle-star-alt" cx={n(px + 9)} cy={n(py - 9)} r="4.5" fill={C.light}/>
+      </Fragment>
+    );
+  };
+  return <g className="zuk-eyes">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
+};
+
 const MOUTHS = {
   smile:   'M108 164 Q130 186 152 164',
   neutral: 'M112 172 L148 172',
@@ -218,6 +235,25 @@ const MouthBigOpen = ({ C }) => (
 const MouthSnore = ({ C }) => (
   <g className="zuk-mouth zuk-mouth-snore">
     <ellipse cx="130" cy="172" rx="6" ry="6" fill={C.ink}/>
+  </g>
+);
+
+const MouthNo = ({ C }) => (
+  <g className="zuk-mouth zuk-mouth-no">
+    <ellipse cx="130" cy="174" rx="8" ry="6" fill={C.ink}/>
+  </g>
+);
+
+const MouthO = ({ C }) => (
+  <g className="zuk-mouth">
+    <circle cx="130" cy="174" r="8" fill={C.ink}/>
+  </g>
+);
+
+const MouthLaugh = ({ C }) => (
+  <g className="zuk-mouth zuk-mouth-laugh">
+    <path d="M106 166 Q130 172 154 166 Q150 200 130 200 Q110 200 106 166 Z" fill={C.ink}/>
+    <path d="M116 186 Q130 176 144 186 Q140 196 130 196 Q120 196 116 186 Z" fill="#FF7096"/>
   </g>
 );
 
@@ -267,17 +303,18 @@ const PropGears = ({ C }) => (
   </g>
 );
 
-const PropDocument = ({ C, transform }) => (
-  <g className="zuk-props zuk-props-doc" transform={transform || ""}>
-    {/* Ombre portée : décale la feuille du fond pour qu'elle ressorte */}
-    <rect x="168" y="140" width="64" height="80" rx="6" fill="rgba(0,0,0,0.10)" transform="translate(3 4) rotate(8 200 180)"/>
-    <rect x="168" y="140" width="64" height="80" rx="6" fill={C.light} stroke="rgba(0,0,0,0.07)" strokeWidth="1.5" transform="rotate(8 200 180)"/>
-    <g transform="rotate(8 200 180)" stroke={C.shell} strokeWidth="5" strokeLinecap="round">
-      <line x1="178" y1="158" x2="222" y2="158"/>
-      <line x1="178" y1="172" x2="222" y2="172"/>
-      <line x1="178" y1="186" x2="210" y2="186"/>
+const PropDocument = ({ C }) => (
+  <g className="zuk-props zuk-props-doc">
+    <g transform="translate(20, -10) rotate(-90)">
+      <rect x="-20" y="-70" width="128" height="160" rx="8" fill="rgba(0,0,0,0.10)" transform="translate(6 8)"/>
+      <rect x="-20" y="-70" width="128" height="160" rx="8" fill={C.light} stroke="rgba(0,0,0,0.07)" strokeWidth="3"/>
+      <g stroke={C.shell} strokeWidth="10" strokeLinecap="round">
+        <line x1="0" y1="-30" x2="88" y2="-30"/>
+        <line x1="0" y1="0" x2="88" y2="0"/>
+        <line x1="0" y1="30" x2="60" y2="30"/>
+      </g>
+      <path d="M10 60 l14 16 32 -36" stroke={C.helmet} strokeWidth="12" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     </g>
-    <path d="M180 202 l8 9 16 -18" transform="rotate(8 200 180)" stroke={C.helmet} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
   </g>
 );
 
@@ -332,11 +369,13 @@ export const PropCopGlasses = ({ C }) => (
 
 export const Zuki = ({
   pose = 'reference',
+  view = 'front',
   theme = 'orange',
   accessory = 'none',
   accessoryColor,
   mono = '',
   monoBg = '#FFFFFF',
+  anim = '',
   size = 260,
   className = '',
   title,
@@ -353,7 +392,8 @@ export const Zuki = ({
   let R = { ...REST_R };
   let Eyes = <EyesOpen C={C} />;
   let Mouth = <MouthSmile C={C} />;
-  let Props = null;
+  let FaceProps = null;
+  let FloatingProps = null;
 
   switch (pose) {
     case 'idle': break;
@@ -365,12 +405,11 @@ export const Zuki = ({
     case 'process':
       Eyes = <EyesConcentrated C={C} />;
       Mouth = <MouthSmile C={C} d={MOUTHS.small} />;
-      Props = <PropGears C={C} />;
+      FaceProps = <PropGears C={C} />;
       break;
     case 'quote':
       L = { ...REST_L };
-      R = { ax: 202, ay: 180, cx: 200, cy: 140, rot: 100, s: 0.5 };
-      Props = <PropDocument C={C} />;
+      R = { ax: 202, ay: 180, cx: 200, cy: 140, rot: 100, s: 0.5, holdDoc: true };
       Mouth = <MouthSmile C={C} />;
       break;
     case 'perplexed':
@@ -378,18 +417,19 @@ export const Zuki = ({
       R = { ax: 210, ay: 160, cx: 240, cy: 110, rot: 335, s: 0.6 };
       Eyes = <EyesOpen C={C} look={{ dx: 5, dy: -1 }} />;
       Mouth = <MouthSmile C={C} d={MOUTHS.neutral} />;
-      Props = <><PropEyebrow C={C} /><PropQuestion C={C} /></>;
+      FaceProps = <PropEyebrow C={C} />;
+      FloatingProps = <PropQuestion C={C} />;
       break;
     case 'success':
       L = { ax: 62, ay: 152, cx: 48, cy: 80, rot: 55, s: 0.56, flip: true };
       R = { ax: 198, ay: 152, cx: 212, cy: 80, rot: 305, s: 0.56 };
       Eyes = <EyesSparkle C={C} />;
       Mouth = <MouthBigOpen C={C} />;
-      Props = <PropBurst C={C} />;
+      FloatingProps = <PropBurst C={C} />;
       break;
     case 'travaille':
       R = { ax: 200, ay: 170, cx: 204, cy: 150, rot: 290, s: 0.52 };
-      Props = <PropWrench C={C} />;
+      FloatingProps = <PropWrench C={C} />;
       Mouth = <MouthSmile C={C} d={MOUTHS.small} />;
       break;
     case 'endormi':
@@ -397,7 +437,7 @@ export const Zuki = ({
       R = { ...REST_R, rot: 2 };
       Eyes = <EyesClosedHappy C={C} />;
       Mouth = <MouthSnore C={C} />;
-      Props = <PropZ C={C} />;
+      FloatingProps = <PropZ C={C} />;
       break;
     case 'stop':
       L = { ...REST_L };
@@ -407,25 +447,78 @@ export const Zuki = ({
       break;
   }
 
+  // Override expressions based on animation
   const cls = `zuk ${className}`.trim();
+  
+  if (cls.includes('anim-no')) {
+    Mouth = <MouthNo C={C} />;
+  } else if (cls.includes('anim-curious')) {
+    Eyes = <EyesCurious C={C} />;
+    Mouth = <MouthO C={C} />;
+  } else if (cls.includes('anim-laugh')) {
+    Eyes = <EyesClosedHappy C={C} />;
+    Mouth = <MouthLaugh C={C} />;
+  }
 
   return (
     <svg className={cls} viewBox={`0 0 ${VB} ${VB}`} width={size} height={size} style={{ overflow: 'visible' }} xmlns="http://www.w3.org/2000/svg" data-pose={pose}>
       {title && <title>{title}</title>}
       <g className="zuk-root">
+        <defs>
+          <radialGradient id="zuk-shadow" cx="20%" cy="20%" r="80%" fx="20%" fy="20%">
+            <stop offset="0%" stopColor="#000" stopOpacity="0" />
+            <stop offset="70%" stopColor="#000" stopOpacity="0.02" />
+            <stop offset="100%" stopColor="#000" stopOpacity="0.12" />
+          </radialGradient>
+          <radialGradient id="zuk-highlight" cx="30%" cy="25%" r="70%" fx="30%" fy="25%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.12" />
+            <stop offset="30%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id="zuk-body-clip">
+            <ellipse cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} />
+          </clipPath>
+        </defs>
+
         {!hideLimbs && <LegsGroup C={C} />}
-        <CarapaceGroup C={C} />
-        {!isMono && <PlastronGroup C={C} />}
-        <AccessoryGroup name={accessory} C={C} />
-        {Eyes}
-        {Mouth}
+
+        {/* BRAS ARRIÈRE (Pour le 360 Spin) */}
         {!hideLimbs && (
-          <g className="zuk-pinces">
-            <ClawGroup side="left" p={L} C={C} />
-            <ClawGroup side="right" p={R} C={C} />
+          <g className="zuk-pinces-back">
+            <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-back" />
+            <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-back" />
           </g>
         )}
-        {Props}
+
+        <g className="zuk-body-core">
+          <CarapaceGroup C={C} />
+          <g clipPath="url(#zuk-body-clip)">
+            {!isMono && <PlastronGroup C={C} />}
+            <g className="zuk-face-group">
+              {Eyes}
+              {Mouth}
+              {FaceProps}
+            </g>
+          </g>
+          {/* Accessories that rotate with the face but are not clipped by the body */}
+          <g className="zuk-face-group">
+            <AccessoryGroup name={accessory} C={C} />
+          </g>
+        </g>
+        
+        {FloatingProps}
+        
+        {/* OMBRAGE DYNAMIQUE FIXE */}
+        <ellipse className="zuk-shading" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-shadow)" pointerEvents="none" />
+        <ellipse className="zuk-highlight" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-highlight)" pointerEvents="none" />
+
+        {/* BRAS AVANT (Par défaut) */}
+        {!hideLimbs && (
+          <g className="zuk-pinces-front">
+            <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-front" />
+            <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-front" />
+          </g>
+        )}
+        
         {extra && <g dangerouslySetInnerHTML={{ __html: extra }} />}
       </g>
     </svg>

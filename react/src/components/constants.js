@@ -10,14 +10,25 @@ export const POSES = [
 ];
 
 export const ANIMATIONS = [
-  { pose: 'idle', anim: 'anim-idle anim-claps', name: 'Idle', desc: 'Slight sway + blinking. Continuous loop, very subtle.', loop: true },
-  { pose: 'process', anim: 'anim-process', name: 'Zuki calculates', desc: 'Clapping claws, turning gears. Replaces the spinner.', loop: true },
-  { pose: 'quote', anim: 'anim-quote', name: 'Quote ready', desc: 'Pop + emerging document + luminous ping. Plays once.', loop: false },
-  { pose: 'hello', anim: 'anim-hello', name: 'Hello', desc: 'Entry bounce then waving claw. First launch.', loop: false },
-  { pose: 'perplexed', anim: 'anim-perplexed', name: 'Perplexed', desc: 'Head tilt + « ? ». Soft loop on empty states.', loop: true },
-  { pose: 'success', anim: 'anim-success', name: 'Champion', desc: 'Victory dance. Plays once.', loop: false },
-  { pose: 'endormi', anim: 'anim-sleeping', name: 'Sleeping', desc: 'Zzz. Soft loop.', loop: true },
-  { pose: 'stop', anim: 'anim-stop', name: 'Stop', desc: 'Blocking animation.', loop: true }
+  { key: 'idle', pose: 'idle', anim: 'anim-idle anim-claps', name: 'Idle', desc: 'Slight sway + blinking. Continuous loop, very subtle.', loop: true },
+  { key: 'process', pose: 'process', anim: 'anim-process', name: 'Zuki calculates', desc: 'Clapping claws, turning gears. Replaces the spinner.', loop: true },
+  { key: 'quote', pose: 'quote', anim: 'anim-quote', name: 'Quote ready', desc: 'Pop + emerging document + luminous ping. Plays once.', loop: false },
+  { key: 'hello', pose: 'hello', anim: 'anim-hello', name: 'Hello', desc: 'Entry bounce then waving claw. First launch.', loop: false },
+  { key: 'perplexed', pose: 'perplexed', anim: 'anim-perplexed', name: 'Perplexed', desc: 'Head tilt + « ? ». Soft loop on empty states.', loop: true },
+  { key: 'success', pose: 'success', anim: 'anim-success', name: 'Champion', desc: 'Victory dance. Plays once.', loop: false },
+  { key: 'sleeping', pose: 'endormi', anim: 'anim-sleeping', name: 'Sleeping', desc: 'Zzz. Soft loop.', loop: true },
+  { key: 'stop', pose: 'stop', anim: 'anim-stop', name: 'Stop', desc: 'Blocking animation.', loop: true },
+
+  { key: 'look-back', pose: 'idle', anim: 'anim-look-back', name: 'Look Back', desc: 'Real 3D turn-around with perspective foreshortening.', loop: true },
+  { key: 'yes', pose: 'idle', anim: 'anim-yes', name: 'Nod', desc: '3D forward nod. Approval / confirmation cue.', loop: true },
+  { key: 'no', pose: 'idle', anim: 'anim-no', name: 'Nope', desc: '3D head turn side to side. Refusal cue.', loop: true },
+  { key: 'curious', pose: 'idle', anim: 'anim-curious', name: 'Curious', desc: 'Leans in to peer closer, eyes scanning. Depth-aware.', loop: true },
+  { key: 'laugh', pose: 'idle', anim: 'anim-laugh', name: 'Laugh', desc: 'Head tips back, belly heaves. Hearty laugh.', loop: true },
+  { key: 'dance', pose: 'idle', anim: 'anim-dance', name: 'Dance', desc: 'Grounded groove: weight shift, arm swing, leg taps.', loop: true },
+  { key: 'wobble', pose: 'idle', anim: 'anim-wobble', name: 'Wobble', desc: 'Weeble pivot on its base, settling back upright.', loop: true },
+  { key: 'excited', pose: 'idle', anim: 'anim-excited', name: 'Excited', desc: 'Impatient grounded hops with flailing arms.', loop: true },
+  { key: 'stretch', pose: 'idle', anim: 'anim-stretch', name: 'Stretch', desc: 'Reaches up tall, feet planted, then settles.', loop: true },
+  { key: 'stomp', pose: 'idle', anim: 'anim-stomp', name: 'Stomp', desc: 'Trampling foot stomps, body taking the impact.', loop: true }
 ];
 
 export const ACCESSORIES = [

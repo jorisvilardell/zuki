@@ -11,7 +11,7 @@ import './index.css';
 
 function App() {
   const [theme, setTheme] = useState('dark');
-  const [playState, setPlayState] = useState({ pose: 'idle', accessory: 'none', theme: 'orange', accessoryColor: '' });
+  const [playState, setPlayState] = useState({ pose: 'idle', anim: 'anim-idle anim-claps', accessory: 'none', theme: 'orange', accessoryColor: '' });
   const [animKeys, setAnimKeys] = useState({});
 
   useEffect(() => {
@@ -20,7 +20,8 @@ function App() {
 
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
-  const updatePlayState = (key, value) => setPlayState(prev => ({ ...prev, [key]: value }));
+  const updatePlayState = (key, value) =>
+    setPlayState(prev => (typeof key === 'object' ? { ...prev, ...key } : { ...prev, [key]: value }));
 
   const retriggerAnim = (index) => setAnimKeys(prev => ({ ...prev, [index]: Date.now() }));
 

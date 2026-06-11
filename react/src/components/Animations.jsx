@@ -2,18 +2,28 @@ import { useState, useRef } from 'react';
 import { Zuki } from '../lib';
 import { ANIMATIONS } from './constants';
 
-// List of the main driving animations for each state to track the cycle completion
 const MAIN_ANIM_ITERATIONS = [
-  'zuki-sway',             // idle
-  'zuki-process-breathe',  // process
-  'zuki-bite',             // process fallback
-  'zuki-devis-point-anim', // quote
-  'zuki-bouncein',         // hello (intro)
-  'zuki-wave-organic',     // hello (wave)
-  'zuki-tilt-think',       // perplexed
-  'zuki-champ-jump',       // success
-  'zuki-sleep-breath',     // sleeping
-  'zuki-cop-breathe'       // stop
+  'zuki-sway',
+  'zuki-process-breathe',
+  'zuki-bite',
+  'zuki-devis-point-anim',
+  'zuki-bouncein',
+  'zuki-wave-organic',
+  'zuki-tilt-think',
+  'zuki-champ-jump',
+  'zuki-sleep-breath',
+  'zuki-cop-breathe',
+  'zuki-look-back-root',
+  'zuki-look-back-3d',
+  'zuki-nod-root',
+  'zuki-shake-root',
+  'zuki-lean-root',
+  'zuki-laugh3d',
+  'zuki-dance-body',
+  'zuki-wobble',
+  'zuki-excited-hop',
+  'zuki-stretch',
+  'zuki-stomp-body'
 ];
 
 function AnimationCard({ anim }) {

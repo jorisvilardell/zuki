@@ -107,6 +107,21 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
 .chip-btn:hover { border-color: var(--orange); }
 .chip-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
 .chip-btn .sw-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.12); }
+.more-btn { border-style: dashed; color: var(--muted); }
+.more-btn:hover { color: var(--ink); }
+
+/* animation picker menu (More + search + static list) */
+.anim-menu { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.anim-search { width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 14px; padding: 12px 14px; outline: none; }
+.anim-search::placeholder { color: var(--muted); }
+.anim-list { max-height: 248px; overflow-y: auto; display: grid; }
+.anim-list-item { display: grid; gap: 2px; text-align: left; padding: 10px 14px; background: transparent; border: none; border-bottom: 1px solid var(--line); cursor: pointer; font-family: inherit; transition: background .15s; }
+.anim-list-item:last-child { border-bottom: none; }
+.anim-list-item:hover { background: var(--surface-2); }
+.anim-list-item[aria-pressed="true"] { background: var(--orange-soft); }
+.anim-list-item .ali-name { font-weight: 800; font-size: 14px; color: var(--ink); }
+.anim-list-item .ali-desc { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.anim-empty { padding: 16px 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
 
 /* variants */
 .fav-row { display: flex; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
