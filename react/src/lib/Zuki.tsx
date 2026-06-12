@@ -613,6 +613,19 @@ export const Zuki = ({
 
         <g className="zuk-body-core">
           <CarapaceGroup C={C} />
+          
+          {/* OMBRAGE DYNAMIQUE FIXE: Placé ici pour ombrer la carapace mais rester sous les bras et le visage */}
+          <ellipse className="zuk-shading" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-shadow)" pointerEvents="none" />
+          <ellipse className="zuk-highlight" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-highlight)" pointerEvents="none" />
+
+          {/* BRAS AVANT: déplacés ici pour passer sous le visage/plastron, mais au-dessus de la carapace et de l'ombre */}
+          {!hideLimbs && (
+            <g className="zuk-pinces-front">
+              <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-front" />
+              <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-front" />
+            </g>
+          )}
+
           <g clipPath="url(#zuk-body-clip)">
             {!isMono && <PlastronGroup C={C} />}
             <g className="zuk-face-group">
@@ -629,19 +642,6 @@ export const Zuki = ({
         </g>
         
         {FloatingProps}
-        
-        {/* OMBRAGE DYNAMIQUE FIXE */}
-        <ellipse className="zuk-shading" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-shadow)" pointerEvents="none" />
-        <ellipse className="zuk-highlight" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-highlight)" pointerEvents="none" />
-
-        {/* BRAS AVANT (Par défaut) */}
-        {!hideLimbs && (
-          <g className="zuk-pinces-front">
-            <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-front" />
-            <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-front" />
-          </g>
-        )}
-        
         {extra && <g dangerouslySetInnerHTML={{ __html: extra }} />}
       </g>
     </svg>
