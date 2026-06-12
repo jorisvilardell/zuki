@@ -516,7 +516,7 @@ export const Zuki = ({
       break;
     case 'quote':
       L = { ...REST_L };
-      R = { ax: 202, ay: 180, cx: 200, cy: 140, rot: 100, s: 0.5, holdDoc: true };
+      R = { ax: 202, ay: 180, cx: 200, cy: 140, rot: 100, s: 0.48, holdDoc: true };
       Mouth = <MouthSmile C={C} />;
       break;
     case 'perplexed':
@@ -582,6 +582,15 @@ export const Zuki = ({
     Mouth = <MouthSmile C={C} d={MOUTHS.worried} />;
   }
 
+  const armsInFront = ['quote', 'success', 'perplexed', 'stop'].includes(pose);
+  
+  const FrontArms = !hideLimbs ? (
+    <g className="zuk-pinces-front">
+      <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-front" />
+      <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-front" />
+    </g>
+  ) : null;
+
   return (
     <svg ref={svgRef} className={cls} viewBox={`0 0 ${VB} ${VB}`} width={size} height={size} style={{ overflow: 'visible', ...style }} xmlns="http://www.w3.org/2000/svg" data-pose={pose}>
       {title && <title>{title}</title>}
@@ -619,12 +628,7 @@ export const Zuki = ({
           <ellipse className="zuk-highlight" cx={BODY.cx} cy={BODY.cy} rx={BODY.rx} ry={BODY.ry} fill="url(#zuk-highlight)" pointerEvents="none" />
 
           {/* BRAS AVANT: déplacés ici pour passer sous le visage/plastron, mais au-dessus de la carapace et de l'ombre */}
-          {!hideLimbs && (
-            <g className="zuk-pinces-front">
-              <ClawGroup side="left" p={L} C={C} className="zuk-claw-left-front" />
-              <ClawGroup side="right" p={R} C={C} className="zuk-claw-right-front" />
-            </g>
-          )}
+          {!armsInFront && FrontArms}
 
           <g clipPath="url(#zuk-body-clip)">
             {!isMono && <PlastronGroup C={C} />}
@@ -639,6 +643,9 @@ export const Zuki = ({
             <AccessoryGroup name={accessory} C={C} />
             {HeadProps}
           </g>
+          
+          {/* BRAS AVANT (Exception: AU-DESSUS du visage pour certaines poses comme 'quote') */}
+          {armsInFront && FrontArms}
         </g>
         
         {FloatingProps}
