@@ -49,13 +49,13 @@ function AnimationCard({ anim }: any) {
     }
   };
 
-  const activeClass = isPlaying ? anim.anim : '';
+  const activeClass = anim.anim;
   const activePose = anim.pose;
 
   return (
-    <div 
-      className="card demo" 
-      onMouseEnter={handleMouseEnter} 
+    <div
+      className="card demo"
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onAnimationIteration={handleIteration}
       onAnimationEnd={() => {
@@ -69,6 +69,8 @@ function AnimationCard({ anim }: any) {
           accessory="none"
           size="100%"
           style={{ maxWidth: '190px' }}
+          isAnimating={isPlaying}
+          animationProgress={isPlaying ? null : 0}
         />
         <span className="hint">{isPlaying ? 'playing...' : 'hover to play'}</span>
       </div>

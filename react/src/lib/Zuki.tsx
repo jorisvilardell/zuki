@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useRef, useEffect } from 'react';
 import './Zuki.css';
 
 const THEMES: any = {
@@ -451,8 +451,44 @@ export const Zuki = ({
   stopText = 'STOP',
   hideLimbs = false,
   extra,
-  style
+  style,
+  isAnimating = true,
+  animationProgress = null
 }: any) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    if (!svgRef.current) return;
+    
+    // Use a small timeout to guarantee CSS parsing before accessing Web Animations API
+    const timer = setTimeout(() => {
+      const anims = svgRef.current?.getAnimations({ subtree: true }) || [];
+      if (isAnimating) {
+        svgRef.current?.unpauseAnimations();
+        anims.forEach(anim => { if (anim.playState === 'paused') anim.play(); });
+      } else {
+        svgRef.current?.pauseAnimations();
+        anims.forEach(anim => {
+          anim.pause();
+          if (typeof animationProgress === 'number') {
+            const timing = anim.effect?.getComputedTiming();
+            const duration = timing?.duration;
+            if (duration && typeof duration === 'number') {
+              // Ensure we don't trigger animationiteration edge case loops by slightly offsetting
+              anim.currentTime = (animationProgress / 100) * duration + 0.1; 
+            }
+          }
+        });
+        if (typeof animationProgress === 'number') {
+           // SVGs handle their own internal timeline for <animate> tags (MouthDance uses 2.5s)
+           svgRef.current?.setCurrentTime((animationProgress / 100) * 2.5);
+        }
+      }
+    }, 50);
+
+    return () => clearTimeout(timer);
+  }, [isAnimating, animationProgress, className]);
+
   const isMono = !!mono;
   const baseC = isMono ? { shell: mono, body: mono, belly: mono, helmet: mono, ink: monoBg, light: monoBg } : (THEMES[theme] || THEMES.orange);
   const C = { ...baseC };
@@ -547,7 +583,7 @@ export const Zuki = ({
   }
 
   return (
-    <svg className={cls} viewBox={`0 0 ${VB} ${VB}`} width={size} height={size} style={{ overflow: 'visible' }} xmlns="http://www.w3.org/2000/svg" data-pose={pose}>
+    <svg ref={svgRef} className={cls} viewBox={`0 0 ${VB} ${VB}`} width={size} height={size} style={{ overflow: 'visible', ...style }} xmlns="http://www.w3.org/2000/svg" data-pose={pose}>
       {title && <title>{title}</title>}
       <g className="zuk-root">
         <defs>
