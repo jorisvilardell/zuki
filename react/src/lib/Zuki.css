@@ -835,9 +835,9 @@
 .anim-dance .zuk-music-note-1 { animation: zuki-music-float-1 2.2s ease-out infinite 0s; }
 .anim-dance .zuk-music-note-2 { animation: zuki-music-float-2 2.2s ease-out infinite 0.7s; }
 .anim-dance .zuk-music-note-3 { animation: zuki-music-float-3 2.2s ease-out infinite 1.4s; }
-.anim-dance .zuk-mouth-whistle circle {
+.anim-dance .zuk-mouth-dance-smile {
   transform-box: fill-box; transform-origin: center;
-  animation: zuki-mouth-whistle 1.1s ease-in-out infinite;
+  animation: zuki-dance-mouth-smile 2.5s ease-in-out infinite;
 }
 
 /* ---------- WOBBLE : culbuto, pivote sur sa base et se redresse ------------ */

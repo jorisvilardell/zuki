@@ -1,12 +1,12 @@
 import { Fragment } from 'react';
 import './Zuki.css';
 
-const THEMES = {
-  orange: { shell: '#F2552C', body: '#E24921', belly: '#FF8E63', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF' },
-  blue:   { shell: '#4F6EF7', body: '#3A59E0', belly: '#86A0FB', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF' },
-  green:  { shell: '#2EA043', body: '#238636', belly: '#56D364', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF' },
-  purple: { shell: '#8250DF', body: '#6E40C9', belly: '#A371F7', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF' },
-  yellow: { shell: '#E3B341', body: '#D29922', belly: '#F2CC60', helmet: '#F2552C', ink: '#2B2B33', light: '#FFFFFF' }
+const THEMES: any = {
+  orange: { shell: '#F2552C', body: '#E24921', belly: '#FF8E63', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF', comp: '#4F6EF7' },
+  blue:   { shell: '#4F6EF7', body: '#3A59E0', belly: '#86A0FB', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF', comp: '#F2552C' },
+  green:  { shell: '#2EA043', body: '#238636', belly: '#56D364', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF', comp: '#8250DF' },
+  purple: { shell: '#8250DF', body: '#6E40C9', belly: '#A371F7', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF', comp: '#E3B341' },
+  yellow: { shell: '#E3B341', body: '#D29922', belly: '#F2CC60', helmet: '#F2552C', ink: '#2B2B33', light: '#FFFFFF', comp: '#4F6EF7' }
 };
 
 const VB = 260;
@@ -285,6 +285,26 @@ const MouthWhistle = ({ C }) => (
   </g>
 );
 
+const MouthDance = ({ C }: any) => {
+  const whistle = "M 126 170 Q 130 166 134 170 Q 136 176 130 176 Q 124 176 126 170 Z";
+  const smile = "M 104 162 Q 130 168 156 162 Q 150 196 130 196 Q 110 196 104 162 Z";
+  return (
+    <g className="zuk-mouth zuk-mouth-dance">
+      <path d={whistle} fill={C.ink}>
+        <animate 
+          attributeName="d" 
+          values={`${whistle}; ${smile}; ${whistle}`} 
+          dur="2.5s" 
+          repeatCount="indefinite" 
+          calcMode="spline"
+          keyTimes="0; 0.5; 1"
+          keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"
+        />
+      </path>
+    </g>
+  );
+};
+
 const MouthLaugh = ({ C }) => (
   <g className="zuk-mouth zuk-mouth-laugh">
     <path d="M106 166 Q130 172 154 166 Q150 200 130 200 Q110 200 106 166 Z" fill={C.ink}/>
@@ -341,13 +361,13 @@ const PropGears = ({ C }) => (
 const PropMusicNotes = ({ C }: any) => (
   <g className="zuk-props zuk-props-music">
     <g className="zuk-music-note zuk-music-note-1">
-      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.comp} />
     </g>
     <g className="zuk-music-note zuk-music-note-2">
-      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.comp} />
     </g>
     <g className="zuk-music-note zuk-music-note-3">
-      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.ink} />
+      <path d="M12 24 A 4 3 0 1 1 8 21 L 14 21 L 14 6 Q 18 6 22 10 L 20 11 Q 18 8 16 8 L 16 24 Z" fill={C.comp} />
     </g>
   </g>
 );
@@ -510,8 +530,20 @@ export const Zuki = ({
     Eyes = <EyesClosedHappy C={C} />;
     Mouth = <MouthLaugh C={C} />;
   } else if (cls.includes('anim-dance')) {
-    Mouth = <MouthWhistle C={C} />;
+    Mouth = <MouthDance C={C} />;
     FloatingProps = <PropMusicNotes C={C} />;
+  } else if (cls.includes('anim-wobble')) {
+    Eyes = <EyesCurious C={C} />;
+    Mouth = <MouthSmile C={C} d={MOUTHS.smile} />;
+  } else if (cls.includes('anim-excited')) {
+    Eyes = <EyesSparkle C={C} />;
+    Mouth = <MouthBigOpen C={C} />;
+  } else if (cls.includes('anim-stretch')) {
+    Eyes = <EyesClosedHappy C={C} />;
+    Mouth = <MouthO C={C} />;
+  } else if (cls.includes('anim-stomp')) {
+    Eyes = <EyesConcentrated C={C} />;
+    Mouth = <MouthSmile C={C} d={MOUTHS.worried} />;
   }
 
   return (
