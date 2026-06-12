@@ -1,5 +1,7 @@
 import { Fragment, useRef, useEffect } from 'react';
-import './Zuki.css';
+import './ZukiBase.css';
+import './ZukiCore.css';
+import './ZukiExpressions.css';
 
 const THEMES: any = {
   orange: { shell: '#F2552C', body: '#E24921', belly: '#FF8E63', helmet: '#FFC53D', ink: '#2B2B33', light: '#FFFFFF', comp: '#4F6EF7' },
@@ -196,7 +198,7 @@ const EyesOpen = ({ C, look = { dx: 0, dy: 4 } }) => {
       </Fragment>
     );
   };
-  return <g className="zuk-eyes">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
+  return <g className="zuk-eyes zuk-eyes-blink">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
 };
 
 const EyesClosedHappy = ({ C }) => {
@@ -225,7 +227,7 @@ const EyesSparkle = ({ C, look = { dx: 0, dy: 2 } }) => {
       </Fragment>
     );
   };
-  return <g className="zuk-eyes">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
+  return <g className="zuk-eyes zuk-eyes-blink">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
 };
 
 const EyesCurious = ({ C, look = { dx: 0, dy: 4 } }) => {
@@ -241,7 +243,7 @@ const EyesCurious = ({ C, look = { dx: 0, dy: 4 } }) => {
       </Fragment>
     );
   };
-  return <g className="zuk-eyes">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
+  return <g className="zuk-eyes zuk-eyes-blink">{renderEye(EYE.lx)}{renderEye(EYE.rx)}</g>;
 };
 
 const MOUTHS = {
@@ -285,22 +287,20 @@ const MouthWhistle = ({ C }) => (
   </g>
 );
 
+const MouthTalk = ({ C }: any) => {
+  const defaultShape = "M 114 166 Q 130 170 146 166 Q 142 184 130 184 Q 118 184 114 166 Z";
+  return (
+    <g className="zuk-mouth zuk-mouth-talk">
+      <path d={defaultShape} fill={C.ink} className="zuk-mouth-talk-path" />
+    </g>
+  );
+};
+
 const MouthDance = ({ C }: any) => {
   const whistle = "M 126 170 Q 130 166 134 170 Q 136 176 130 176 Q 124 176 126 170 Z";
-  const smile = "M 104 162 Q 130 168 156 162 Q 150 196 130 196 Q 110 196 104 162 Z";
   return (
     <g className="zuk-mouth zuk-mouth-dance">
-      <path d={whistle} fill={C.ink}>
-        <animate 
-          attributeName="d" 
-          values={`${whistle}; ${smile}; ${whistle}`} 
-          dur="2.5s" 
-          repeatCount="indefinite" 
-          calcMode="spline"
-          keyTimes="0; 0.5; 1"
-          keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"
-        />
-      </path>
+      <path d={whistle} fill={C.ink} className="zuk-mouth-dance-smile" />
     </g>
   );
 };
@@ -552,6 +552,16 @@ export const Zuki = ({
       Eyes = <EyesConcentrated C={C} />;
       Mouth = <MouthSmile C={C} d={MOUTHS.neutral} />;
       break;
+    case 'present-left':
+      L = { ax: 60, ay: 170, cx: 32, cy: 160, rot: 15, s: 0.6, flip: true };
+      break;
+    case 'present-right':
+      R = { ax: 200, ay: 170, cx: 228, cy: 160, rot: -15, s: 0.6 };
+      break;
+    case 'present-center':
+      L = { ax: 60, ay: 170, cx: 32, cy: 160, rot: 15, s: 0.6, flip: true };
+      R = { ax: 200, ay: 170, cx: 228, cy: 160, rot: -15, s: 0.6 };
+      break;
   }
 
   // Override expressions based on animation
@@ -580,9 +590,11 @@ export const Zuki = ({
   } else if (cls.includes('anim-stomp')) {
     Eyes = <EyesConcentrated C={C} />;
     Mouth = <MouthSmile C={C} d={MOUTHS.worried} />;
+  } else if (cls.includes('anim-talk') || cls.includes('anim-quote') || cls.includes('anim-present')) {
+    Mouth = <MouthTalk C={C} />;
   }
 
-  const armsInFront = ['quote', 'success', 'perplexed', 'stop'].includes(pose);
+  const armsInFront = ['quote', 'success', 'perplexed', 'stop', 'present-center'].includes(pose);
   
   const FrontArms = !hideLimbs ? (
     <g className="zuk-pinces-front">

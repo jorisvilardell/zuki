@@ -28,7 +28,11 @@ export const ANIMATIONS = [
   { key: 'wobble', pose: 'idle', anim: 'anim-wobble', name: 'Wobble', desc: 'Weeble pivot on its base, settling back upright.', loop: true },
   { key: 'excited', pose: 'idle', anim: 'anim-excited', name: 'Excited', desc: 'Impatient grounded hops with flailing arms.', loop: true },
   { key: 'stretch', pose: 'idle', anim: 'anim-stretch', name: 'Stretch', desc: 'Reaches up tall, feet planted, then settles.', loop: true },
-  { key: 'stomp', pose: 'idle', anim: 'anim-stomp', name: 'Stomp', desc: 'Trampling foot stomps, body taking the impact.', loop: true }
+  { key: 'stomp', pose: 'idle', anim: 'anim-stomp', name: 'Stomp', desc: 'Trampling foot stomps, body taking the impact.', loop: true },
+  { key: 'talk', pose: 'idle', anim: 'anim-talk', name: 'Talk', desc: 'Talking naturally.', loop: true },
+  { key: 'present-left', pose: 'present-left', anim: 'anim-present-left', name: 'Present Left', desc: 'Presenting an element to the left.', loop: true },
+  { key: 'present-right', pose: 'present-right', anim: 'anim-present-right', name: 'Present Right', desc: 'Presenting an element to the right.', loop: true },
+  { key: 'present-center', pose: 'present-center', anim: 'anim-present-center', name: 'Present Center', desc: 'Presenting an element to the center.', loop: true }
 ];
 
 export const ACCESSORIES = [

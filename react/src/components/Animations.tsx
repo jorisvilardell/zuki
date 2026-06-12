@@ -26,7 +26,11 @@ const MAIN_ANIM_ITERATIONS = [
   'zuki-wobble',
   'zuki-excited-hop',
   'zuki-stretch',
-  'zuki-stomp-body'
+  'zuki-stomp-body',
+  'zuki-talk-head',
+  'zuki-present-left-head',
+  'zuki-present-right-head',
+  'zuki-present-center-head'
 ];
 
 function AnimationCard({ anim }: any) {
