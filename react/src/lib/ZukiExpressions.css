@@ -1628,12 +1628,12 @@
 .anim-present-center .zuk-claw-left {
     transform-box: view-box;
     transform-origin: 60px 170px;
-    animation: zuki-present-arm-left 3s var(--ease-soft) infinite;
+    animation: zuki-present-center-arm-left 3s var(--ease-soft) infinite;
 }
 .anim-present-center .zuk-claw-right {
     transform-box: view-box;
     transform-origin: 200px 170px;
-    animation: zuki-present-arm-right 3s var(--ease-soft) infinite;
+    animation: zuki-present-center-arm-right 3s var(--ease-soft) infinite;
 }
 
 @keyframes zuki-present-arm-left {
@@ -1644,6 +1644,16 @@
 @keyframes zuki-present-arm-right {
     0%, 100% { transform: rotate(0deg); }
     50% { transform: rotate(-4deg); }
+}
+
+@keyframes zuki-present-center-arm-left {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(14deg); }
+}
+
+@keyframes zuki-present-center-arm-right {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
 }
 
 @keyframes zuki-present-left-head {
