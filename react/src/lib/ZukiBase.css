@@ -31,3 +31,6 @@
     transform-box: fill-box;
 }
 
+.zuk path, .zuk circle, .zuk ellipse, .zuk rect, .zuk line, .zuk polygon, .zuk g {
+    transition: all 0.4s var(--ease-soft);
+}
