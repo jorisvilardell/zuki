@@ -34,3 +34,19 @@
 .zuk path, .zuk circle, .zuk ellipse, .zuk rect, .zuk line, .zuk polygon, .zuk g {
     transition: all 0.4s var(--ease-soft);
 }
+
+.anim-reset .zuk-root,
+.anim-reset .zuk-claw-left,
+.anim-reset .zuk-claw-right,
+.anim-reset .zuk-face-group,
+.anim-reset .zuk-leg-0,
+.anim-reset .zuk-leg-1,
+.anim-reset .zuk-leg-2,
+.anim-reset .zuk-leg-3,
+.anim-reset .zuk-mouth,
+.anim-reset .zuk-eyes,
+.anim-reset .zuk-pupil,
+.anim-reset .zuk-accessory-group {
+    animation: none !important;
+    transition: transform 0.4s var(--ease-soft) !important;
+}

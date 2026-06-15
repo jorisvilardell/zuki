@@ -6,11 +6,24 @@ export default function Hero() {
   const HERO_ANIM_KEYS = ['idle', 'hello', 'present-center', 'curious'];
   const heroAnimations = ANIMATIONS.filter(anim => HERO_ANIM_KEYS.includes(anim.key));
   const [animIndex, setAnimIndex] = useState(0);
+  const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
     // Randomly change animation every 5 seconds among the selected subset
     const interval = setInterval(() => {
-      setAnimIndex(Math.floor(Math.random() * heroAnimations.length));
+      setTransitioning(true); // 1. Trigger neutral phase (CSS animations removed)
+      
+      setAnimIndex(prev => {
+        let next = Math.floor(Math.random() * heroAnimations.length);
+        if (next === prev) next = (next + 1) % heroAnimations.length;
+        return next;
+      });
+
+      // 2. Wait 400ms for physical CSS transition to complete, then start new animation
+      setTimeout(() => {
+        setTransitioning(false);
+      }, 400); 
+
     }, 5000);
     return () => clearInterval(interval);
   }, [heroAnimations.length]);
@@ -35,9 +48,9 @@ export default function Hero() {
           <Zuki 
             pose={currentAnim.pose} 
             accessory="none" 
-            className={currentAnim.anim} 
+            className={transitioning ? 'anim-reset' : currentAnim.anim} 
             style={{ width: 'min(380px, 72vw)', height: 'auto', filter: 'none' }} 
-            isAnimating={true}
+            isAnimating={!transitioning}
           />
         </div>
       </div>
