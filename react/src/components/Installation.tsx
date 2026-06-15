@@ -5,10 +5,10 @@ export default function Installation() {
 
   const getCommand = () => {
     switch (pkg) {
-      case 'npm': return 'npm install @ton-orga/zuki-react';
-      case 'yarn': return 'yarn add @ton-orga/zuki-react';
-      case 'pnpm': return 'pnpm i @ton-orga/zuki-react';
-      default: return 'pnpm i @ton-orga/zuki-react';
+      case 'npm': return 'npm install @zukquote/zuki-react';
+      case 'yarn': return 'yarn add @zukquote/zuki-react';
+      case 'pnpm': return 'pnpm i @zukquote/zuki-react';
+      default: return 'pnpm i @zukquote/zuki-react';
     }
   };
 
@@ -55,13 +55,13 @@ export default function Installation() {
           <div style={{ marginTop: '32px' }}>
             <h3 style={{ margin: '0 0 16px 0', fontSize: '20px' }}>2. Composant</h3>
             <div style={{ background: 'var(--bg)', border: '1px solid var(--line)', padding: '24px', borderRadius: '12px', fontFamily: 'monospace', color: 'var(--ink)', overflowX: 'auto', lineHeight: '1.6', fontSize: '15px' }}>
-              <span style={{ color: 'var(--orange)' }}>import</span> {'{'} Zuki, ZukiFavicon {'}'} <span style={{ color: 'var(--orange)' }}>from</span> <span style={{ color: 'var(--blue)' }}>'@ton-orga/zuki-react'</span>;<br/>
-              <span style={{ color: 'var(--orange)' }}>import</span> <span style={{ color: 'var(--blue)' }}>'@ton-orga/zuki-react/style.css'</span>;<br/>
+              <span style={{ color: 'var(--orange)' }}>import</span> {'{'} Zuki, ZukiFavicon {'}'} <span style={{ color: 'var(--orange)' }}>from</span> <span style={{ color: 'var(--blue)' }}>'@zukquote/zuki-react'</span>;<br/>
+              <span style={{ color: 'var(--orange)' }}>import</span> <span style={{ color: 'var(--blue)' }}>'@zukquote/zuki-react/style.css'</span>;<br/>
               <br/>
               <span style={{ color: 'var(--orange)' }}>export default function</span> App() {'{'}<br/>
               &nbsp;&nbsp;<span style={{ color: 'var(--orange)' }}>return</span> (<br/>
               &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: 'var(--muted)' }}>{/* Mascot full body */}</span><br/>
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style={{ color: 'var(--blue)' }}>Zuki</span> pose=<span style={{ color: 'var(--orange)' }}>"hello"</span> theme=<span style={{ color: 'var(--orange)' }}>"orange"</span> size={'{260}'} /&gt;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style={{ color: 'var(--blue)' }}>Zuki</span> pose=<span style={{ color: 'var(--orange)' }}>"idle"</span> className=<span style={{ color: 'var(--orange)' }}>"anim-hello"</span> theme=<span style={{ color: 'var(--orange)' }}>"orange"</span> size={'{260}'} /&gt;<br/>
               <br/>
               &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: 'var(--muted)' }}>{/* Mascot head only (favicon / icon) */}</span><br/>
               &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span style={{ color: 'var(--blue)' }}>ZukiFavicon</span> theme=<span style={{ color: 'var(--orange)' }}>"blue"</span> size={'{64}'} /&gt;<br/>

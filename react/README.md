@@ -1,7 +1,8 @@
 # Zuki React 🤖
 
-Zuki is a dynamic, fully animated SVG mascot built as a plug-and-play React component. 
-Add a touch of life to your landing pages, error boundaries, loading screens, and empty states!
+Zuki is the crab of all trades, here to accompany you on your projects! A proud nod to Ferris (Rust), he brings a professional yet warm presence to any environment.
+
+A dynamic, fully animated SVG mascot built as a plug-and-play React component. Add a touch of life to your landing pages, error boundaries, loading screens, and empty states!
 
 ![Zuki Mascot Preview](https://github.com/user-attachments/assets/preview-image) <!-- Placeholder for a real image if you have one -->
 
@@ -38,7 +39,7 @@ export default function App() {
   return (
     <div>
       {/* Default Zuki */}
-      <Zuki pose="hello" theme="orange" size={260} />
+      <Zuki pose="idle" className="anim-hello" theme="orange" size={260} />
 
       {/* Head-only Icon */}
       <ZukiFavicon theme="blue" size={64} />
@@ -54,12 +55,13 @@ The main full-body animated mascot.
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `pose` | `string` | `'idle'` | The animation/pose state. Options: `'idle'`, `'hello'`, `'success'`, `'stop'`, `'sleeping'`, `'thinking'` |
+| `pose` | `string` | `'idle'` | The structural body pose. Options: `'idle'`, `'hello'`, `'process'`, `'quote'`, `'perplexed'`, `'success'`, `'endormi'`, `'stop'`, `'present-left'`, `'present-right'`, `'present-center'` |
+| `className` | `string` | `''` | Used to trigger rich CSS animations. Try: `'anim-idle'`, `'anim-hello'`, `'anim-look-back'`, `'anim-dance'`, `'anim-laugh'`, `'anim-curious'`, `'anim-wobble'`, `'anim-excited'`, `'anim-stomp'`, `'anim-talk'`, etc. |
+| `isAnimating` | `boolean` | `true` | Set to `false` to pause all animations natively (Web Animations API). |
 | `theme` | `string` | `'orange'` | Primary color theme. Options: `'orange'`, `'blue'`, `'green'`, `'purple'`, `'yellow'` |
 | `accessory` | `string` | `'none'` | What Zuki is wearing. Options: `'none'`, `'helmet'`, `'cap'`, `'beanie'`, `'headset'`, `'party'` |
 | `accessoryColor`| `string` | *Theme specific* | Override the color of the accessory with any valid CSS color (e.g., `'#FF5555'`). |
 | `size` | `number` | `100%` | Width of the component in pixels. Will scale SVG proportionately. |
-| `className` | `string` | `''` | Additional CSS classes applied to the root element. |
 
 ### `<ZukiFavicon />`
 A reduced version of Zuki showing only his head, optimized for small sizes like favicons, avatars, or inline icons.
