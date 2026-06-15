@@ -431,7 +431,6 @@
         transform: translateZ(-92px) rotateX(1deg) translateZ(92px);
     }
 }
-}
 
 /* ---------- NOPE « non » : True 3D Matrix Turn -------- */
 @keyframes zuki-shake-root {
@@ -480,7 +479,6 @@
     80% {
         transform: translateZ(-92px) rotateY(1.5deg) translateZ(92px);
     }
-}
 }
 
 .zuk.anim-yes {
@@ -610,8 +608,6 @@
     80% {
         transform: translateZ(-92px) rotateX(-4deg) rotateY(0deg) translateZ(92px);
     }
-}
-
 }
 
 .zuk.anim-curious {
