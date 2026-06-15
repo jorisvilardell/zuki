@@ -325,6 +325,64 @@
     animation: zuki-look-back-arm 6.5s infinite, zuki-op-arm-right-back 6.5s step-end infinite;
 }
 
+.zuk.anim-look-back .zuk-leg-0,
+.zuk.anim-look-back .zuk-leg-2 {
+    animation: zuki-scurry-leg-a-look 6.5s infinite;
+}
+
+.zuk.anim-look-back .zuk-leg-1,
+.zuk.anim-look-back .zuk-leg-3 {
+    animation: zuki-scurry-leg-b-look 6.5s infinite;
+}
+
+@keyframes zuki-scurry-leg-a-look {
+    /* Static periods */
+    0%, 10%, 80%, 94%, 100% { transform: translate(0px, 0px); }
+
+    /* Turn 1 */
+    1% { transform: translate(-2px, -4px); }
+    2% { transform: translate(-4px, 0px); }
+    4% { transform: translate(0px, 0px); }
+    5% { transform: translate(-2px, -4px); }
+    6% { transform: translate(-4px, 0px); }
+    8% { transform: translate(0px, 0px); }
+    9% { transform: translate(-2px, -4px); }
+
+    /* Turn 2 */
+    81% { transform: translate(2px, -4px); }
+    82% { transform: translate(4px, 0px); }
+    84% { transform: translate(0px, 0px); }
+    85% { transform: translate(2px, -4px); }
+    86% { transform: translate(4px, 0px); }
+    88% { transform: translate(0px, 0px); }
+    89% { transform: translate(2px, -4px); }
+    90% { transform: translate(4px, 0px); }
+    92% { transform: translate(0px, 0px); }
+    93% { transform: translate(2px, -4px); }
+}
+
+@keyframes zuki-scurry-leg-b-look {
+    /* Static periods */
+    0%, 2%, 10%, 80%, 82%, 94%, 100% { transform: translate(0px, 0px); }
+
+    /* Turn 1 */
+    3% { transform: translate(-2px, -4px); }
+    4% { transform: translate(-4px, 0px); }
+    6% { transform: translate(0px, 0px); }
+    7% { transform: translate(-2px, -4px); }
+    8% { transform: translate(-4px, 0px); }
+
+    /* Turn 2 */
+    83% { transform: translate(2px, -4px); }
+    84% { transform: translate(4px, 0px); }
+    86% { transform: translate(0px, 0px); }
+    87% { transform: translate(2px, -4px); }
+    88% { transform: translate(4px, 0px); }
+    90% { transform: translate(0px, 0px); }
+    91% { transform: translate(2px, -4px); }
+    92% { transform: translate(4px, 0px); }
+}
+
 /* ---------- NOD « oui » : True 3D Matrix Turn ---------- */
 @keyframes zuki-nod-root {
 
