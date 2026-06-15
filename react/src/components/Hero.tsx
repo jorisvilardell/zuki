@@ -6,24 +6,15 @@ export default function Hero() {
   const HERO_ANIM_KEYS = ['idle', 'hello', 'present-center', 'curious'];
   const heroAnimations = ANIMATIONS.filter(anim => HERO_ANIM_KEYS.includes(anim.key));
   const [animIndex, setAnimIndex] = useState(0);
-  const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
     // Randomly change animation every 5 seconds among the selected subset
     const interval = setInterval(() => {
-      setTransitioning(true); // 1. Trigger neutral phase (CSS animations removed)
-      
       setAnimIndex(prev => {
         let next = Math.floor(Math.random() * heroAnimations.length);
         if (next === prev) next = (next + 1) % heroAnimations.length;
         return next;
       });
-
-      // 2. Wait 400ms for physical CSS transition to complete, then start new animation
-      setTimeout(() => {
-        setTransitioning(false);
-      }, 400); 
-
     }, 5000);
     return () => clearInterval(interval);
   }, [heroAnimations.length]);
@@ -36,7 +27,7 @@ export default function Hero() {
         <div>
           <div className="eyebrow">Mascot · ZukQuote</div>
           <h1>Meet&nbsp;Zuki.</h1>
-          <p className="lede">The artisan crab of ZukQuote. A nod to Ferris (Rust) and the construction trade — tool-claws and a hard hat. Professional yet warm, recognizable even when tiny, and works in black and white.</p>
+          <p className="lede">Zuki is the crab of all trades, here to accompany you on your projects. A proud nod to Ferris (Rust), he brings a professional yet warm presence to any environment. Recognizable even when tiny, and works beautifully in black and white.</p>
           <div className="tagrow">
             <span className="tag">Flat · Solid colors</span>
             <span className="tag">5 colors max</span>
@@ -48,9 +39,9 @@ export default function Hero() {
           <Zuki 
             pose={currentAnim.pose} 
             accessory="none" 
-            className={transitioning ? 'anim-reset' : currentAnim.anim} 
+            className={currentAnim.anim} 
             style={{ width: 'min(380px, 72vw)', height: 'auto', filter: 'none' }} 
-            isAnimating={!transitioning}
+            isAnimating={true}
           />
         </div>
       </div>
