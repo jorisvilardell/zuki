@@ -1,0 +1,1759 @@
+/* ---------- 3D LOOK BACK : Extended Look Around -------- */
+@keyframes zuki-look-back-root {
+
+    0%,
+    18% {
+        transform: perspective(560px) rotateX(0deg) rotateY(0deg);
+    }
+
+    25% {
+        transform: perspective(560px) rotateX(2deg) rotateY(0deg);
+    }
+
+    32% {
+        transform: perspective(560px) rotateX(2deg) rotateY(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    40% {
+        transform: perspective(560px) rotateX(5deg) rotateY(-8deg);
+    }
+
+    48% {
+        transform: perspective(560px) rotateX(5deg) rotateY(-8deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    58% {
+        transform: perspective(560px) rotateX(-5deg) rotateY(8deg);
+    }
+
+    66% {
+        transform: perspective(560px) rotateX(-5deg) rotateY(8deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    72% {
+        transform: perspective(560px) rotateX(0deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: perspective(560px) rotateX(0deg) rotateY(0deg);
+    }
+}
+
+@keyframes zuki-look-back-3d {
+    0% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    10% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: ease-out;
+    }
+
+    13% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+    }
+
+    /* Look up slightly */
+    18% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    25% {
+        transform: translateZ(-92px) rotateX(-6deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+    }
+
+    /* Look left and up */
+    32% {
+        transform: translateZ(-92px) rotateX(-6deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    40% {
+        transform: translateZ(-92px) rotateX(-2deg) rotateY(165deg) rotateZ(3deg) translateZ(92px);
+    }
+
+    /* Look right and down */
+    48% {
+        transform: translateZ(-92px) rotateX(-2deg) rotateY(165deg) rotateZ(3deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    58% {
+        transform: translateZ(-92px) rotateX(4deg) rotateY(195deg) rotateZ(-3deg) translateZ(92px);
+    }
+
+    /* Return to center back */
+    66% {
+        transform: translateZ(-92px) rotateX(4deg) rotateY(195deg) rotateZ(-3deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    72% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+    }
+
+    /* Turn back around - NO re-centering at the end! Look straight ahead */
+    80% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(180deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    88% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(90deg) rotateZ(0deg) translateZ(92px);
+    }
+
+    94% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px);
+    }
+}
+
+@keyframes zuki-look-back-arm {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    10% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-out;
+    }
+
+    13% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Look up slightly */
+    18% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    25% {
+        transform: rotateX(-6deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Look left and up */
+    32% {
+        transform: rotateX(-6deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    40% {
+        transform: rotateX(-2deg) rotateY(165deg) rotateZ(3deg);
+    }
+
+    /* Look right and down */
+    48% {
+        transform: rotateX(-2deg) rotateY(165deg) rotateZ(3deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    58% {
+        transform: rotateX(4deg) rotateY(195deg) rotateZ(-3deg);
+    }
+
+    /* Return to center back */
+    66% {
+        transform: rotateX(4deg) rotateY(195deg) rotateZ(-3deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    72% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Turn back around - NO re-centering at the end! Look straight ahead */
+    80% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    88% {
+        transform: rotateX(0deg) rotateY(90deg) rotateZ(0deg);
+    }
+
+    94% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+}
+
+@keyframes zuki-op-face {
+
+    0%,
+    4.9% {
+        opacity: 1;
+    }
+
+    5%,
+    84.9% {
+        opacity: 0;
+    }
+
+    85%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes zuki-op-arm-left-front {
+
+    0%,
+    7.8% {
+        opacity: 1;
+    }
+
+    7.9%,
+    82.1% {
+        opacity: 0;
+    }
+
+    82.2%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes zuki-op-arm-left-back {
+
+    0%,
+    7.8% {
+        opacity: 0;
+    }
+
+    7.9%,
+    82.1% {
+        opacity: 1;
+    }
+
+    82.2%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes zuki-op-arm-right-front {
+
+    0%,
+    2.1% {
+        opacity: 1;
+    }
+
+    2.2%,
+    87.8% {
+        opacity: 0;
+    }
+
+    87.9%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes zuki-op-arm-right-back {
+
+    0%,
+    2.1% {
+        opacity: 0;
+    }
+
+    2.2%,
+    87.8% {
+        opacity: 1;
+    }
+
+    87.9%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.zuk.anim-look-back {
+    transform-origin: 50% 90%;
+    animation: zuki-look-back-root 6.5s infinite;
+}
+
+.zuk.anim-look-back .zuk-face-group,
+.zuk.anim-look-back .zuk-plastron {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-3d 6.5s infinite, zuki-op-face 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-accessory-group {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-acc 6.5s infinite;
+}
+
+.zuk.anim-look-back .zuk-pinces-front .zuk-claw-left-front {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-arm 6.5s infinite, zuki-op-arm-left-front 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-pinces-back .zuk-claw-left-back {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-arm 6.5s infinite, zuki-op-arm-left-back 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-pinces-front .zuk-claw-right-front {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-arm 6.5s infinite, zuki-op-arm-right-front 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-pinces-back-only .zuk-claw-right-back,
+.zuk.anim-look-back .zuk-pinces-back .zuk-claw-right-back {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-look-back-arm 6.5s infinite, zuki-op-arm-right-back 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-leg-0,
+.zuk.anim-look-back .zuk-leg-2 {
+    animation: zuki-scurry-leg-a-look 6.5s infinite;
+}
+
+.zuk.anim-look-back .zuk-leg-1,
+.zuk.anim-look-back .zuk-leg-3 {
+    animation: zuki-scurry-leg-b-look 6.5s infinite;
+}
+
+@keyframes zuki-scurry-leg-a-look {
+    /* Static periods */
+    0%, 10%, 80%, 94%, 100% { transform: translate(0px, 0px); }
+
+    /* Turn 1 */
+    1% { transform: translate(-2px, -4px); }
+    2% { transform: translate(-4px, 0px); }
+    4% { transform: translate(0px, 0px); }
+    5% { transform: translate(-2px, -4px); }
+    6% { transform: translate(-4px, 0px); }
+    8% { transform: translate(0px, 0px); }
+    9% { transform: translate(-2px, -4px); }
+
+    /* Turn 2 */
+    81% { transform: translate(2px, -4px); }
+    82% { transform: translate(4px, 0px); }
+    84% { transform: translate(0px, 0px); }
+    85% { transform: translate(2px, -4px); }
+    86% { transform: translate(4px, 0px); }
+    88% { transform: translate(0px, 0px); }
+    89% { transform: translate(2px, -4px); }
+    90% { transform: translate(4px, 0px); }
+    92% { transform: translate(0px, 0px); }
+    93% { transform: translate(2px, -4px); }
+}
+
+@keyframes zuki-scurry-leg-b-look {
+    /* Static periods */
+    0%, 2%, 10%, 80%, 82%, 94%, 100% { transform: translate(0px, 0px); }
+
+    /* Turn 1 */
+    3% { transform: translate(-2px, -4px); }
+    4% { transform: translate(-4px, 0px); }
+    6% { transform: translate(0px, 0px); }
+    7% { transform: translate(-2px, -4px); }
+    8% { transform: translate(-4px, 0px); }
+
+    /* Turn 2 */
+    83% { transform: translate(2px, -4px); }
+    84% { transform: translate(4px, 0px); }
+    86% { transform: translate(0px, 0px); }
+    87% { transform: translate(2px, -4px); }
+    88% { transform: translate(4px, 0px); }
+    90% { transform: translate(0px, 0px); }
+    91% { transform: translate(2px, -4px); }
+    92% { transform: translate(4px, 0px); }
+}
+
+/* ---------- NOD « oui » : True 3D Matrix Turn ---------- */
+@keyframes zuki-nod-root {
+
+    0%,
+    100% {
+        transform: perspective(560px) rotateX(0deg);
+    }
+
+    22% {
+        transform: perspective(560px) rotateX(-3deg);
+    }
+
+    44% {
+        transform: perspective(560px) rotateX(1deg);
+    }
+
+    66% {
+        transform: perspective(560px) rotateX(-2deg);
+    }
+
+    84% {
+        transform: perspective(560px) rotateX(0deg);
+    }
+}
+
+@keyframes zuki-nod-3d {
+
+    0%,
+    100% {
+        transform: translateZ(-92px) rotateX(0deg) translateZ(92px);
+    }
+
+    22% {
+        transform: translateZ(-92px) rotateX(-6deg) translateZ(92px);
+    }
+
+    44% {
+        transform: translateZ(-92px) rotateX(2deg) translateZ(92px);
+    }
+
+    66% {
+        transform: translateZ(-92px) rotateX(-3deg) translateZ(92px);
+    }
+
+    84% {
+        transform: translateZ(-92px) rotateX(1deg) translateZ(92px);
+    }
+}
+
+/* ---------- NOPE « non » : True 3D Matrix Turn -------- */
+@keyframes zuki-shake-root {
+
+    0%,
+    100% {
+        transform: perspective(560px) rotateY(0deg);
+    }
+
+    20% {
+        transform: perspective(560px) rotateY(-3deg);
+    }
+
+    40% {
+        transform: perspective(560px) rotateY(3deg);
+    }
+
+    60% {
+        transform: perspective(560px) rotateY(-1.5deg);
+    }
+
+    80% {
+        transform: perspective(560px) rotateY(1deg);
+    }
+}
+
+@keyframes zuki-shake-3d {
+
+    0%,
+    100% {
+        transform: translateZ(-92px) rotateY(0deg) translateZ(92px);
+    }
+
+    20% {
+        transform: translateZ(-92px) rotateY(-6deg) translateZ(92px);
+    }
+
+    40% {
+        transform: translateZ(-92px) rotateY(6deg) translateZ(92px);
+    }
+
+    60% {
+        transform: translateZ(-92px) rotateY(-3deg) translateZ(92px);
+    }
+
+    80% {
+        transform: translateZ(-92px) rotateY(1.5deg) translateZ(92px);
+    }
+}
+
+.zuk.anim-yes {
+    transform-origin: 50% 90%;
+    animation: zuki-nod-root 1.5s ease-in-out infinite;
+}
+
+.zuk.anim-yes .zuk-face-group,
+.zuk.anim-yes .zuk-plastron,
+.zuk.anim-yes .zuk-claw {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-nod-3d 1.5s ease-in-out infinite;
+}
+
+.zuk.anim-yes .zuk-accessory-group {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-nod-acc 1.5s ease-in-out infinite;
+}
+
+.zuk.anim-no {
+    transform-origin: 50% 74%;
+    animation: zuki-shake-root 1.3s ease-in-out infinite;
+}
+
+.zuk.anim-no .zuk-face-group,
+.zuk.anim-no .zuk-plastron,
+.zuk.anim-no .zuk-claw {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-shake-3d 1.3s ease-in-out infinite;
+}
+
+.zuk.anim-no .zuk-accessory-group {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-shake-acc 1.3s ease-in-out infinite;
+}
+
+/* ---------- CURIOUS : True 3D Matrix Tilt & Look -------- */
+@keyframes zuki-lean-root {
+
+    0%,
+    100% {
+        transform: perspective(720px) rotateX(0deg) scale(1);
+    }
+
+    20%,
+    80% {
+        transform: perspective(720px) rotateX(-4deg) scale(1.03);
+    }
+}
+
+@keyframes zuki-lean-3d {
+
+    0%,
+    100% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) translateZ(92px);
+    }
+
+    /* Leans in */
+    20% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(0deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head right */
+    35% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(15deg) translateZ(92px);
+    }
+
+    45% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(15deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head left */
+    60% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(-15deg) translateZ(92px);
+    }
+
+    70% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(-15deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Back to center */
+    80% {
+        transform: translateZ(-92px) rotateX(-10deg) rotateY(0deg) translateZ(92px);
+    }
+}
+
+@keyframes zuki-lean-arms {
+    0%,
+    100% {
+        transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) translateZ(92px);
+    }
+
+    /* Leans in */
+    20% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(0deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head right */
+    35% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(6deg) translateZ(92px);
+    }
+
+    45% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(6deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head left */
+    60% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(-6deg) translateZ(92px);
+    }
+
+    70% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(-6deg) translateZ(92px);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Back to center */
+    80% {
+        transform: translateZ(-92px) rotateX(-4deg) rotateY(0deg) translateZ(92px);
+    }
+}
+
+.zuk.anim-curious {
+    transform-origin: 50% 100%;
+    animation: zuki-lean-root 5s ease-in-out infinite;
+}
+
+.zuk.anim-curious .zuk-face-group,
+.zuk.anim-curious .zuk-plastron {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-lean-3d 5s ease-in-out infinite;
+}
+
+.zuk.anim-curious .zuk-pinces-front,
+.zuk.anim-curious .zuk-pinces-back {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-lean-arms 5s ease-in-out infinite;
+}
+
+.zuk.anim-curious .zuk-accessory-group {
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+    animation: zuki-lean-acc 5s ease-in-out infinite;
+}
+
+.zuk.anim-curious .zuk-pupil,
+.zuk.anim-curious .zuk-eye-glint {
+    animation: zuki-look-around 5s ease-in-out infinite;
+}
+
+/* ---------- 2.5D ACCESSORIES PARALLAX ---------- */
+.zuk-acc-front {
+    opacity: 1;
+}
+
+.zuk-acc-back,
+.zuk-acc-side-left,
+.zuk-acc-side-right {
+    opacity: 0;
+}
+
+@keyframes zuki-acc-front-op {
+
+    0%,
+    4.9% {
+        opacity: 1;
+    }
+
+    5%,
+    84.9% {
+        opacity: 0;
+    }
+
+    85%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes zuki-acc-back-op {
+
+    0%,
+    4.9% {
+        opacity: 0;
+    }
+
+    5%,
+    84.9% {
+        opacity: 1;
+    }
+
+    85%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.zuk.anim-look-back .zuk-acc-front {
+    animation: zuki-acc-front-op 6.5s step-end infinite;
+}
+
+.zuk.anim-look-back .zuk-acc-back {
+    animation: zuki-acc-back-op 6.5s step-end infinite;
+}
+
+
+
+
+/* ---------- LAUGH : rejette la tête en arrière, le ventre tressaute -------- */
+@keyframes zuki-laugh3d {
+
+    0%,
+    100% {
+        transform: perspective(700px) rotateX(0deg) translateY(0);
+    }
+
+    20% {
+        transform: perspective(700px) rotateX(8deg) translateY(-2px);
+    }
+
+    /* rejette la tête en arrière */
+    35% {
+        transform: perspective(700px) rotateX(2deg) translateY(0);
+    }
+
+    50% {
+        transform: perspective(700px) rotateX(9deg) translateY(-3px);
+    }
+
+    65% {
+        transform: perspective(700px) rotateX(2deg) translateY(0);
+    }
+
+    80% {
+        transform: perspective(700px) rotateX(5deg) translateY(-1px);
+    }
+}
+
+@keyframes zuki-laugh-belly {
+
+    0%,
+    100% {
+        transform: scaleX(1) scaleY(1);
+    }
+
+    50% {
+        transform: scaleX(1.02) scaleY(0.97);
+    }
+}
+
+@keyframes zuki-laugh-clackL {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    30%,
+    45% {
+        transform: rotate(35deg);
+    }
+}
+
+@keyframes zuki-laugh-clackR {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    60%,
+    80% {
+        transform: rotate(40deg);
+    }
+}
+
+.zuk.anim-laugh {
+    transform-origin: 50% 100%;
+    animation: zuki-laugh3d 1.6s ease-in-out infinite;
+}
+
+.anim-laugh .zuk-carapace,
+.anim-laugh .zuk-plastron {
+    transform-origin: 130px 158px;
+    animation: zuki-laugh-belly 0.4s ease-in-out infinite;
+}
+
+.anim-laugh .zuk-claw-left .zuk-jaw {
+    animation: zuki-laugh-clackL 0.23s linear infinite;
+}
+
+.anim-laugh .zuk-claw-right .zuk-jaw {
+    animation: zuki-laugh-clackR 0.17s linear infinite;
+}
+
+/* ---------- DANCE : groove ancré, transfert de poids + balancement -------- */
+@keyframes zuki-dance-body {
+
+    0%,
+    100% {
+        transform: rotate(-5deg) translateY(0);
+    }
+
+    25% {
+        transform: rotate(0deg) translateY(-3px);
+    }
+
+    50% {
+        transform: rotate(5deg) translateY(0);
+    }
+
+    75% {
+        transform: rotate(0deg) translateY(-3px);
+    }
+}
+
+@keyframes zuki-dance-armL {
+
+    0%,
+    100% {
+        transform: rotate(10deg) translateY(-25px);
+    }
+
+    50% {
+        transform: rotate(-30deg) translateY(-10px);
+    }
+}
+
+@keyframes zuki-dance-armR {
+
+    0%,
+    100% {
+        transform: rotate(-10deg) translateY(-25px);
+    }
+
+    50% {
+        transform: rotate(30deg) translateY(-10px);
+    }
+}
+
+@keyframes zuki-dance-head {
+
+    0%,
+    100% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes zuki-dance-clack {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    10%,
+    20% {
+        transform: rotate(25deg);
+    }
+
+    25%,
+    35% {
+        transform: rotate(0deg);
+    }
+
+    40%,
+    50% {
+        transform: rotate(25deg);
+    }
+
+    55%,
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.anim-dance .zuk-root {
+    transform-origin: 50% 95%;
+    animation: zuki-dance-body 1.1s ease-in-out infinite;
+}
+
+.anim-dance .zuk-claw-left {
+    transform-box: view-box;
+    transform-origin: 58px 182px;
+    animation: zuki-dance-armL 1.1s ease-in-out infinite;
+}
+
+.anim-dance .zuk-claw-right {
+    transform-box: view-box;
+    transform-origin: 202px 182px;
+    animation: zuki-dance-armR 1.1s ease-in-out infinite;
+}
+
+.anim-dance .zuk-jaw {
+    animation: zuki-dance-clack 1.1s ease-in-out infinite;
+}
+
+.anim-dance .zuk-pupil,
+.anim-dance .zuk-eye-glint {
+    animation: zuki-dance-head 1.1s ease-in-out infinite;
+}
+
+.anim-dance .zuk-leg-0,
+.anim-dance .zuk-leg-2 {
+    transform-origin: top center;
+    animation: zuki-crab-walk-leg 0.55s ease-in-out infinite;
+}
+
+.anim-dance .zuk-leg-1,
+.anim-dance .zuk-leg-3 {
+    transform-origin: top center;
+    animation: zuki-crab-walk-leg 0.55s ease-in-out infinite reverse;
+}
+
+@keyframes zuki-music-float-1 {
+    0% {
+        transform: translate(130px, 172px) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(110px, 130px) scale(0.8) rotate(-15deg);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(80px, 70px) scale(1) rotate(-30deg);
+    }
+
+    100% {
+        transform: translate(60px, 30px) scale(1) rotate(-40deg);
+        opacity: 0;
+    }
+}
+
+@keyframes zuki-music-float-2 {
+    0% {
+        transform: translate(130px, 172px) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(150px, 120px) scale(0.7) rotate(15deg);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(180px, 60px) scale(0.9) rotate(30deg);
+    }
+
+    100% {
+        transform: translate(200px, 20px) scale(0.9) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@keyframes zuki-music-float-3 {
+    0% {
+        transform: translate(130px, 172px) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(130px, 100px) scale(0.6) rotate(-5deg);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(130px, 40px) scale(0.7) rotate(15deg);
+    }
+
+    100% {
+        transform: translate(130px, 0px) scale(0.7) rotate(5deg);
+        opacity: 0;
+    }
+}
+
+.anim-dance .zuk-music-note {
+    opacity: 0;
+}
+
+.anim-dance .zuk-music-note-1 {
+    animation: zuki-music-float-1 2.2s ease-out infinite 0s;
+}
+
+.anim-dance .zuk-music-note-2 {
+    animation: zuki-music-float-2 2.2s ease-out infinite 0.7s;
+}
+
+.anim-dance .zuk-music-note-3 {
+    animation: zuki-music-float-3 2.2s ease-out infinite 1.4s;
+}
+
+.anim-dance .zuk-mouth-dance-smile {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zuki-dance-mouth-smile 2.5s ease-in-out infinite;
+}
+
+/* ---------- WOBBLE : culbuto, pivote sur sa base et se redresse ------------ */
+@keyframes zuki-wobble {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    15% {
+        transform: rotate(8deg);
+    }
+
+    32% {
+        transform: rotate(-6deg);
+    }
+
+    49% {
+        transform: rotate(4deg);
+    }
+
+    66% {
+        transform: rotate(-3deg);
+    }
+
+    83% {
+        transform: rotate(1.5deg);
+    }
+}
+
+@keyframes zuki-wobble-squash {
+
+    0%,
+    100% {
+        transform: scaleX(1) scaleY(1);
+    }
+
+    20% {
+        transform: scaleX(1.05) scaleY(0.95);
+    }
+
+    50% {
+        transform: scaleX(0.97) scaleY(1.03);
+    }
+}
+
+.anim-wobble .zuk-root {
+    transform-origin: 50% 100%;
+    animation: zuki-wobble 2s ease-in-out infinite;
+}
+
+.anim-wobble .zuk-carapace,
+.anim-wobble .zuk-plastron,
+.anim-wobble .zuk-face-group,
+.anim-wobble .zuk-accessory-group {
+    transform-origin: 130px 155px;
+    animation: zuki-wobble-squash 2s ease-in-out infinite;
+}
+
+/* ---------- EXCITED : petits sauts impatients ancrés + bras qui s'agitent -- */
+@keyframes zuki-excited-hop {
+
+    0%,
+    100% {
+        transform: translateY(0) scaleX(1) scaleY(1);
+        animation-timing-function: var(--ease-back);
+    }
+
+    18% {
+        transform: translateY(0) scaleX(1.06) scaleY(0.92);
+    }
+
+    /* anticipation au sol */
+    45% {
+        transform: translateY(-10px) scaleX(0.96) scaleY(1.06);
+        animation-timing-function: ease-in;
+    }
+
+    /* petit saut */
+    72% {
+        transform: translateY(0) scaleX(1.05) scaleY(0.93);
+    }
+
+    /* réception */
+}
+
+@keyframes zuki-excited-armL {
+
+    0%,
+    100% {
+        transform: rotate(-52deg);
+    }
+
+    50% {
+        transform: rotate(-70deg);
+    }
+}
+
+@keyframes zuki-excited-armR {
+
+    0%,
+    100% {
+        transform: rotate(52deg);
+    }
+
+    50% {
+        transform: rotate(70deg);
+    }
+}
+
+.anim-excited .zuk-root {
+    transform-origin: 50% 100%;
+    animation: zuki-excited-hop 0.6s infinite;
+}
+
+.anim-excited .zuk-claw-left {
+    transform-box: view-box;
+    transform-origin: 58px 182px;
+    animation: zuki-excited-armL 0.18s ease-in-out infinite;
+}
+
+.anim-excited .zuk-claw-right {
+    transform-box: view-box;
+    transform-origin: 202px 182px;
+    animation: zuki-excited-armR 0.18s ease-in-out infinite;
+}
+
+/* ---------- STRETCH : s'étire vers le haut, pieds plantés, puis se tasse --- */
+@keyframes zuki-stretch {
+
+    0%,
+    100% {
+        transform: scaleX(1) scaleY(1);
+    }
+
+    30% {
+        transform: scaleX(0.94) scaleY(1.1);
+        animation-timing-function: ease-out;
+    }
+
+    /* grand étirement */
+    48% {
+        transform: scaleX(0.94) scaleY(1.1);
+    }
+
+    /* maintien */
+    70% {
+        transform: scaleX(1.05) scaleY(0.93);
+        animation-timing-function: var(--ease-back);
+    }
+
+    /* se tasse */
+}
+
+@keyframes zuki-stretch-armL {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    30%,
+    48% {
+        transform: rotate(-68deg);
+    }
+}
+
+@keyframes zuki-stretch-armR {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    30%,
+    48% {
+        transform: rotate(68deg);
+    }
+}
+
+.anim-stretch .zuk-root {
+    transform-origin: 50% 100%;
+    animation: zuki-stretch 3s ease-in-out infinite;
+}
+
+.anim-stretch .zuk-claw-left {
+    transform-box: view-box;
+    transform-origin: 58px 182px;
+    animation: zuki-stretch-armL 3s ease-in-out infinite;
+}
+
+.anim-stretch .zuk-claw-right {
+    transform-box: view-box;
+    transform-origin: 202px 182px;
+    animation: zuki-stretch-armR 3s ease-in-out infinite;
+}
+
+/* ---------- STOMP : trépigne, une patte après l'autre, le corps encaisse --- */
+@keyframes zuki-stomp-body {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    8% {
+        transform: translateY(2px) rotate(-1.5deg);
+    }
+
+    /* impact patte gauche */
+    25% {
+        transform: translateY(0) rotate(0);
+    }
+
+    58% {
+        transform: translateY(2px) rotate(1.5deg);
+    }
+
+    /* impact patte droite */
+    75% {
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes zuki-stomp-left {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    4% {
+        transform: translateY(-9px) rotate(-7deg);
+    }
+
+    /* lève */
+    8% {
+        transform: translateY(0) rotate(0);
+    }
+
+    /* claque */
+}
+
+@keyframes zuki-stomp-right {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    54% {
+        transform: translateY(-9px) rotate(7deg);
+    }
+
+    58% {
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.anim-stomp .zuk-root {
+    transform-origin: 50% 100%;
+    animation: zuki-stomp-body 1.2s ease-in-out infinite;
+}
+
+.anim-stomp .zuk-leg-0,
+.anim-stomp .zuk-leg-1 {
+    transform-origin: top center;
+    animation: zuki-stomp-left 1.2s ease-in-out infinite;
+}
+
+.anim-stomp .zuk-leg-2,
+.anim-stomp .zuk-leg-3 {
+    transform-origin: top center;
+    animation: zuki-stomp-right 1.2s ease-in-out infinite;
+}
+
+/* ---------- NOUVELLES EXPRESSIONS FACIALES -------- */
+
+@keyframes zuki-mouth-no {
+
+    0%,
+    100% {
+        transform: scaleX(1);
+    }
+
+    50% {
+        transform: scaleX(1.4) scaleY(0.6);
+    }
+}
+
+.zuk-mouth-no ellipse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zuki-mouth-no 0.15s infinite;
+}
+
+@keyframes zuki-sparkle-star {
+
+    0%,
+    60%,
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1.5) rotate(45deg);
+    }
+}
+
+.zuk-sparkle-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zuki-sparkle-star 1.8s infinite;
+}
+
+.zuk-sparkle-star-alt {
+    animation-delay: 0.9s;
+}
+
+@keyframes zuki-mouth-laugh {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.85);
+    }
+}
+
+.zuk-mouth-laugh {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: zuki-mouth-laugh 0.15s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zuk * {
+        animation: none !important;
+    }
+}
+
+
+/* ---------- GENERATED ACC ANIMATIONS ---------- */
+@keyframes zuki-look-back-acc {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    10% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-out;
+    }
+
+    13% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Look up slightly */
+    18% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    25% {
+        transform: rotateX(-6deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Look left and up */
+    32% {
+        transform: rotateX(-6deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    40% {
+        transform: rotateX(-2deg) rotateY(165deg) rotateZ(3deg);
+    }
+
+    /* Look right and down */
+    48% {
+        transform: rotateX(-2deg) rotateY(165deg) rotateZ(3deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    58% {
+        transform: rotateX(4deg) rotateY(195deg) rotateZ(-3deg);
+    }
+
+    /* Return to center back */
+    66% {
+        transform: rotateX(4deg) rotateY(195deg) rotateZ(-3deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    72% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+    }
+
+    /* Turn back around - NO re-centering at the end! Look straight ahead */
+    80% {
+        transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+        animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    }
+
+    88% {
+        transform: rotateX(0deg) rotateY(90deg) rotateZ(0deg);
+    }
+
+    94% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        animation-timing-function: ease-out;
+    }
+
+    100% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+}
+
+@keyframes zuki-nod-acc {
+
+    0%,
+    100% {
+        transform: rotateX(0deg);
+    }
+
+    22% {
+        transform: rotateX(-6deg);
+    }
+
+    44% {
+        transform: rotateX(2deg);
+    }
+
+    66% {
+        transform: rotateX(-3deg);
+    }
+
+    84% {
+        transform: rotateX(1deg);
+    }
+}
+
+@keyframes zuki-shake-acc {
+
+    0%,
+    100% {
+        transform: rotateY(0deg);
+    }
+
+    20% {
+        transform: rotateY(-6deg);
+    }
+
+    40% {
+        transform: rotateY(6deg);
+    }
+
+    60% {
+        transform: rotateY(-3deg);
+    }
+
+    80% {
+        transform: rotateY(1.5deg);
+    }
+}
+
+@keyframes zuki-lean-acc {
+
+    0%,
+    100% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    /* Leans in */
+    20% {
+        transform: rotateX(-10deg) rotateY(0deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head right */
+    35% {
+        transform: rotateX(-10deg) rotateY(15deg);
+    }
+
+    45% {
+        transform: rotateX(-10deg) rotateY(15deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Turns head left */
+    60% {
+        transform: rotateX(-10deg) rotateY(-15deg);
+    }
+
+    70% {
+        transform: rotateX(-10deg) rotateY(-15deg);
+        animation-timing-function: ease-in-out;
+    }
+
+    /* Back to center */
+    80% {
+        transform: rotateX(-10deg) rotateY(0deg);
+    }
+}
+
+/* ---------- DYNAMIC HEAD ANIMATIONS INJECTED ---------- */
+
+.anim-success .zuk-face-group, .anim-success .zuk-plastron { animation: zuki-champ-head 3.5s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-success .zuk-accessory-group { animation: zuki-champ-acc 3.5s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-champ-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    10%, 40%, 70% { transform: translateZ(-92px) rotateX(-5deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    15%, 45%, 75% { transform: translateZ(-92px) rotateX(5deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    20%, 50%, 80% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+}
+@keyframes zuki-champ-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    10%, 40%, 70% { transform: rotateX(-5deg) rotateY(0deg) rotateZ(0deg); }
+    15%, 45%, 75% { transform: rotateX(5deg) rotateY(0deg) rotateZ(0deg); }
+    20%, 50%, 80% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+}
+
+.anim-perplexed .zuk-face-group, .anim-perplexed .zuk-plastron { animation: zuki-perplexed-head 4s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-perplexed .zuk-accessory-group { animation: zuki-perplexed-acc 4s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-perplexed-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    20% { transform: translateZ(-92px) rotateX(0deg) rotateY(6deg) rotateZ(-3deg) translateZ(92px); }
+    40% { transform: translateZ(-92px) rotateX(0deg) rotateY(-6deg) rotateZ(3deg) translateZ(92px); }
+    60% { transform: translateZ(-92px) rotateX(0deg) rotateY(6deg) rotateZ(-3deg) translateZ(92px); }
+    80% { transform: translateZ(-92px) rotateX(0deg) rotateY(-6deg) rotateZ(3deg) translateZ(92px); }
+}
+@keyframes zuki-perplexed-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    20% { transform: rotateX(0deg) rotateY(6deg) rotateZ(-3deg); }
+    40% { transform: rotateX(0deg) rotateY(-6deg) rotateZ(3deg); }
+    60% { transform: rotateX(0deg) rotateY(6deg) rotateZ(-3deg); }
+    80% { transform: rotateX(0deg) rotateY(-6deg) rotateZ(3deg); }
+}
+
+.anim-stop .zuk-face-group, .anim-stop .zuk-plastron { animation: zuki-stop-head 4s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-stop .zuk-accessory-group { animation: zuki-stop-acc 4s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-stop-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(-4deg) rotateY(-2deg) rotateZ(1deg) translateZ(92px); }
+}
+@keyframes zuki-stop-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    50% { transform: rotateX(-4deg) rotateY(-2deg) rotateZ(1deg); }
+}
+
+.anim-stomp .zuk-face-group, .anim-stomp .zuk-plastron { animation: zuki-stomp-head 1.2s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-stomp .zuk-accessory-group { animation: zuki-stomp-acc 1.2s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-stomp-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(4deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(8deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+}
+@keyframes zuki-stomp-acc {
+    0%, 100% { transform: rotateX(4deg) rotateY(0deg) rotateZ(0deg); }
+    50% { transform: rotateX(8deg) rotateY(0deg) rotateZ(0deg); }
+}
+
+.anim-stretch .zuk-face-group, .anim-stretch .zuk-plastron { animation: zuki-stretch-head 3s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-stretch .zuk-accessory-group { animation: zuki-stretch-acc 3s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-stretch-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    25% { transform: translateZ(-92px) rotateX(0deg) rotateY(15deg) rotateZ(-5deg) translateZ(92px); }
+    75% { transform: translateZ(-92px) rotateX(0deg) rotateY(-15deg) rotateZ(5deg) translateZ(92px); }
+}
+@keyframes zuki-stretch-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    25% { transform: rotateX(0deg) rotateY(15deg) rotateZ(-5deg); }
+    75% { transform: rotateX(0deg) rotateY(-15deg) rotateZ(5deg); }
+}
+
+.anim-excited .zuk-face-group, .anim-excited .zuk-plastron { animation: zuki-excited-head 0.6s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-excited .zuk-accessory-group { animation: zuki-excited-acc 0.6s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-excited-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(-4deg) rotateZ(0deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(-5deg) rotateY(4deg) rotateZ(0deg) translateZ(92px); }
+}
+@keyframes zuki-excited-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(-4deg) rotateZ(0deg); }
+    50% { transform: rotateX(-5deg) rotateY(4deg) rotateZ(0deg); }
+}
+
+
+.anim-dance .zuk-face-group, .anim-dance .zuk-plastron { animation: zuki-dance-face 1.1s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+.anim-dance .zuk-accessory-group { animation: zuki-dance-acc 1.1s ease-in-out infinite; transform-box: view-box; transform-origin: 130px 148px; }
+
+@keyframes zuki-dance-face {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(-3deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(3deg) translateZ(92px); }
+}
+@keyframes zuki-dance-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(-3deg); }
+    50% { transform: rotateX(0deg) rotateY(0deg) rotateZ(3deg); }
+}
+
+@keyframes zuki-dance-mouth-smile {
+    0%, 100% { d: path("M 126 170 Q 130 166 134 170 Q 136 176 130 176 Q 124 176 126 170 Z"); }
+    50% { d: path("M 104 162 Q 130 168 156 162 Q 150 196 130 196 Q 110 196 104 162 Z"); }
+}
+
+/* ---------- TALK ---------- */
+.anim-talk .zuk-face-group, .anim-talk .zuk-plastron {
+    animation: zuki-talk-head 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-talk .zuk-accessory-group {
+    animation: zuki-talk-acc 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-talk .zuk-pupil, .anim-talk .zuk-eye-glint {
+    animation: zuki-devis-look 3s ease-in-out infinite;
+}
+
+@keyframes zuki-talk-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    25% { transform: translateZ(-92px) rotateX(3deg) rotateY(2deg) rotateZ(-1deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(1deg) rotateY(-2deg) rotateZ(1deg) translateZ(92px); }
+    75% { transform: translateZ(-92px) rotateX(4deg) rotateY(1deg) rotateZ(0deg) translateZ(92px); }
+}
+@keyframes zuki-talk-acc {
+    0%, 100% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    25% { transform: rotateX(3deg) rotateY(2deg) rotateZ(-1deg); }
+    50% { transform: rotateX(1deg) rotateY(-2deg) rotateZ(1deg); }
+    75% { transform: rotateX(4deg) rotateY(1deg) rotateZ(0deg); }
+}
+
+/* ---------- PRESENT LEFT/RIGHT/CENTER ---------- */
+.anim-present-left .zuk-face-group, .anim-present-left .zuk-plastron {
+    animation: zuki-present-left-head 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-left .zuk-accessory-group {
+    animation: zuki-present-left-acc 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-left .zuk-claw-left {
+    transform-box: view-box;
+    transform-origin: 60px 170px;
+    animation: zuki-present-arm-left 3s var(--ease-soft) infinite;
+}
+
+.anim-present-right .zuk-face-group, .anim-present-right .zuk-plastron {
+    animation: zuki-present-right-head 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-right .zuk-accessory-group {
+    animation: zuki-present-right-acc 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-right .zuk-claw-right {
+    transform-box: view-box;
+    transform-origin: 200px 170px;
+    animation: zuki-present-arm-right 3s var(--ease-soft) infinite;
+}
+
+.anim-present-center .zuk-face-group, .anim-present-center .zuk-plastron {
+    animation: zuki-present-center-head 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-center .zuk-accessory-group {
+    animation: zuki-present-center-acc 3s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 130px 148px;
+}
+.anim-present-center .zuk-claw-left {
+    transform-box: view-box;
+    transform-origin: 60px 170px;
+    animation: zuki-present-center-arm-left 3s var(--ease-soft) infinite;
+}
+.anim-present-center .zuk-claw-right {
+    transform-box: view-box;
+    transform-origin: 200px 170px;
+    animation: zuki-present-center-arm-right 3s var(--ease-soft) infinite;
+}
+
+@keyframes zuki-present-arm-left {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(4deg); }
+}
+
+@keyframes zuki-present-arm-right {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-4deg); }
+}
+
+@keyframes zuki-present-center-arm-left {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(14deg); }
+}
+
+@keyframes zuki-present-center-arm-right {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
+}
+
+@keyframes zuki-present-left-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(2deg) rotateY(8deg) rotateZ(-2deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(0deg) rotateY(12deg) rotateZ(-3deg) translateZ(92px); }
+}
+@keyframes zuki-present-left-acc {
+    0%, 100% { transform: rotateX(2deg) rotateY(8deg) rotateZ(-2deg); }
+    50% { transform: rotateX(0deg) rotateY(12deg) rotateZ(-3deg); }
+}
+
+@keyframes zuki-present-right-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(2deg) rotateY(-8deg) rotateZ(2deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(0deg) rotateY(-12deg) rotateZ(3deg) translateZ(92px); }
+}
+@keyframes zuki-present-right-acc {
+    0%, 100% { transform: rotateX(2deg) rotateY(-8deg) rotateZ(2deg); }
+    50% { transform: rotateX(0deg) rotateY(-12deg) rotateZ(3deg); }
+}
+
+@keyframes zuki-present-center-head {
+    0%, 100% { transform: translateZ(-92px) rotateX(4deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+    50% { transform: translateZ(-92px) rotateX(1deg) rotateY(0deg) rotateZ(0deg) translateZ(92px); }
+}
+@keyframes zuki-present-center-acc {
+    0%, 100% { transform: rotateX(4deg) rotateY(0deg) rotateZ(0deg); }
+    50% { transform: rotateX(1deg) rotateY(0deg) rotateZ(0deg); }
+}
+
+@keyframes zuki-mouth-talk-shape {
+    0%, 100% { d: path("M 114 166 Q 130 170 146 166 Q 142 184 130 184 Q 118 184 114 166 Z"); } /* medium smile */
+    30% { d: path("M 126 170 Q 130 166 134 170 Q 136 176 130 176 Q 124 176 126 170 Z"); } /* small whistle */
+    60% { d: path("M 114 170 Q 130 166 146 170 Q 146 176 130 176 Q 114 176 114 170 Z"); } /* medium wide */
+}
+
+@keyframes zuki-mouth-talk-vibrate {
+    0%, 100% { transform: scaleX(1) scaleY(1); }
+    50% { transform: scaleX(1.03) scaleY(0.97); }
+}
+
+.zuk-mouth-talk-path {
+    animation: zuki-mouth-talk-shape 0.4s ease-in-out infinite alternate;
+}
+
+.zuk-mouth-talk {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zuki-mouth-talk-vibrate 0.2s infinite;
+}

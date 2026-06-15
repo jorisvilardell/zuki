@@ -2,21 +2,38 @@ import { useState, useRef } from 'react';
 import { Zuki } from '../lib';
 import { ANIMATIONS } from './constants';
 
-// List of the main driving animations for each state to track the cycle completion
 const MAIN_ANIM_ITERATIONS = [
-  'zuki-sway',             // idle
-  'zuki-process-breathe',  // process
-  'zuki-bite',             // process fallback
-  'zuki-devis-point-anim', // quote
-  'zuki-bouncein',         // hello (intro)
-  'zuki-wave-organic',     // hello (wave)
-  'zuki-tilt-think',       // perplexed
-  'zuki-champ-jump',       // success
-  'zuki-sleep-breath',     // sleeping
-  'zuki-cop-breathe'       // stop
+  'zuki-sway',
+  'zuki-process-breathe',
+  'zuki-bite',
+  'zuki-devis-point-anim',
+  'zuki-bouncein',
+  'zuki-wave-organic',
+  'zuki-tilt-think',
+  'zuki-champ-jump',
+  'zuki-sleep-breath',
+  'zuki-cop-breathe',
+  'zuki-look-back-root',
+  'zuki-look-back-3d',
+  'zuki-nod-root',
+  'zuki-nod-3d',
+  'zuki-shake-root',
+  'zuki-shake-3d',
+  'zuki-lean-root',
+  'zuki-lean-3d',
+  'zuki-laugh3d',
+  'zuki-dance-body',
+  'zuki-wobble',
+  'zuki-excited-hop',
+  'zuki-stretch',
+  'zuki-stomp-body',
+  'zuki-talk-head',
+  'zuki-present-left-head',
+  'zuki-present-right-head',
+  'zuki-present-center-head'
 ];
 
-function AnimationCard({ anim }) {
+function AnimationCard({ anim }: any) {
   const [isPlaying, setIsPlaying] = useState(false);
   const isHoveredRef = useRef(false);
 
@@ -36,13 +53,13 @@ function AnimationCard({ anim }) {
     }
   };
 
-  const activeClass = isPlaying ? anim.anim : '';
+  const activeClass = anim.anim;
   const activePose = anim.pose;
 
   return (
-    <div 
-      className="card demo" 
-      onMouseEnter={handleMouseEnter} 
+    <div
+      className="card demo"
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onAnimationIteration={handleIteration}
       onAnimationEnd={() => {
@@ -56,6 +73,8 @@ function AnimationCard({ anim }) {
           accessory="none"
           size="100%"
           style={{ maxWidth: '190px' }}
+          isAnimating={isPlaying}
+          animationProgress={isPlaying ? null : 0}
         />
         <span className="hint">{isPlaying ? 'playing...' : 'hover to play'}</span>
       </div>
@@ -67,7 +86,7 @@ function AnimationCard({ anim }) {
   );
 }
 
-export default function Animations() {
+export default function Animations(props: any) {
   return (
     <section id="anims">
       <div className="wrap">

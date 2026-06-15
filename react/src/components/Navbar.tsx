@@ -1,6 +1,7 @@
 import { ZukiFavicon } from '../lib';
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar(props: any) {
+  const { theme, toggleTheme } = props;
   return (
     <div className="bar">
       <div className="wrap">
