@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated library bundle (built by `npm run build:lib`; CI/publish rebuild it).
+# The static dist-lib/*.svg assets stay tracked on purpose.
+dist-lib/zuki-react.es.js
+dist-lib/zuki-react.umd.js
+dist-lib/zuki-react.css
